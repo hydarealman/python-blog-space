@@ -37,7 +37,7 @@ def run():
         'seeded_numbers': [rng.randint(1, 100) for _ in range(10)],
         'demo_password': ''.join(rng.choice(string.ascii_letters + string.digits) for _ in range(12)),
         'geometry': '第八题：18 个方形依次旋转 20°，由 geometry 实验生成。',
-        'note': '随机密码仅演示 random；真实密码应使用 secrets。八题的具体数值为自行补全。',
+        'note': 'random 用于可复现的练习；实际密码生成应使用 secrets。',
     }
     save_json('basics', result)
     return result

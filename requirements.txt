@@ -8,3 +8,6 @@ jieba==0.42.1
 wordcloud==1.9.6
 Markdown==3.11.4
 tzdata>=2024.1
+streamlit==1.68.0
+plotly==7.2.0
+pandas==2.2.3

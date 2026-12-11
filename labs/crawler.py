@@ -32,6 +32,7 @@ class BookCrawler:
         self.origin=(urlsplit(start).scheme,urlsplit(start).netloc)
         self.session=requests.Session();self.session.headers['User-Agent']='PythonCourseLab/1.0 (local teaching crawler)'
         self.events=[];self.last_request=None
+        self.request_log=[]
 
     def fetch(self,url):
         for attempt in range(self.retries+1):
@@ -39,6 +40,7 @@ class BookCrawler:
             self.last_request=time.monotonic()
             try:
                 response=self.session.get(url,timeout=self.timeout,allow_redirects=False)
+                self.request_log.append({'url':url,'status':response.status_code,'elapsed':round(time.monotonic()-self.last_request,4),'attempt':attempt+1})
                 response.raise_for_status()
                 if 300<=response.status_code<400:raise ValueError('练习爬虫不跟随重定向')
                 response.encoding='utf-8';return response.text
@@ -84,6 +86,6 @@ def run():
         # 端口每次运行不同：输出转换成稳定的相对地址，原始请求位置记录在日志中。
         for row in rows:row['url']=row['url'].removeprefix(base)
         save_csv('books',rows,fields=['title','author','url']);save_json('books',rows)
-        result={'books':rows,'events':crawler.events,'source':'自建本地三页练习站','timeout':10,'extra_retries':3,'request_interval_seconds':2}
+        result={'books':rows,'events':crawler.events,'requests':crawler.request_log,'source':'本地三页练习站','timeout':10,'extra_retries':3,'request_interval_seconds':2}
         save_json('crawler',result);return result
     finally:server.shutdown();server.server_close();thread.join()

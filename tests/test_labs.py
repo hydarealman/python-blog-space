@@ -43,6 +43,17 @@ class Foundations(unittest.TestCase):
         self.assertTrue(all(len(row)==10 for row in lines));self.assertEqual(lines[0].count('+'),4)
         with self.assertRaises(ValueError):grid(0)
 
+    def test_fractal_area(self):
+        from labs.fractals import sierpinski
+        def area(vertices):
+            return abs(sum(p[0]*q[1]-q[0]*p[1] for p,q in zip(vertices,vertices[1:]+vertices[:1])))/2
+        initial=math.sqrt(3)/4*300**2
+        for order in range(5):
+            pen=snowflake(order);polygon=[a for a,b,c in pen.segments]
+            self.assertAlmostEqual(area(polygon),initial*(8/5-3/5*(4/9)**order),places=6)
+            triangles=sierpinski(order);self.assertEqual(len(triangles),3**order)
+            self.assertAlmostEqual(sum(area(list(t)) for t in triangles)/initial,(3/4)**order)
+
     def test_trajectory_validation(self):
         p=read_trajectory(DATA/'trajectory.txt');self.assertEqual(len(p.segments),5)
         self.assertLess(math.hypot(p.x,p.y),1e-8)
@@ -58,6 +69,12 @@ class Foundations(unittest.TestCase):
 
 
 class DataProcessing(unittest.TestCase):
+    def test_container_features(self):
+        from labs.containers import is_hashable,ordered_unique
+        self.assertFalse(is_hashable((1,[2])))
+        self.assertTrue(is_hashable(((1,2),(3,4))))
+        self.assertEqual(ordered_unique([3,1,3,2,1]),[3,1,2])
+        self.assertEqual(ordered_unique([[1],[1],[2]]),[[1],[2]])
     def test_excel_accounting(self):
         valid,issues=clean(sample_rows())
         self.assertEqual(len(valid)+len(issues),16)

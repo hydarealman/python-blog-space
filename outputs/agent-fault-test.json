@@ -1,0 +1,127 @@
+{
+  "mode": "本地规则审查与抽取式摘要（未调用大模型）",
+  "reports": [
+    {
+      "file": "loan.md",
+      "characters": 145,
+      "keywords": [
+        [
+          "设备借还",
+          3
+        ],
+        [
+          "记录",
+          3
+        ],
+        [
+          "资产编号",
+          3
+        ],
+        [
+          "借出",
+          3
+        ],
+        [
+          "设备",
+          3
+        ]
+      ],
+      "summary": [
+        "设备借还必须记录资产编号、借出时间和归还时间。",
+        "设备借还记录应与设备预约记录一致。"
+      ],
+      "review": {
+        "has_asset_id": true,
+        "has_responsible_role": true,
+        "recommendation": "保留资产编号以便追溯"
+      }
+    },
+    {
+      "file": "maintenance.md",
+      "characters": 152,
+      "keywords": [
+        [
+          "设备维护",
+          5
+        ],
+        [
+          "维修工单",
+          3
+        ],
+        [
+          "记录",
+          2
+        ],
+        [
+          "设备状态",
+          2
+        ],
+        [
+          "规范",
+          1
+        ]
+      ],
+      "summary": [
+        "实验室管理需要定期汇总设备维护次数和维修工单。",
+        "设备维护记录用于分析设备故障和使用风险。"
+      ],
+      "review": {
+        "has_asset_id": true,
+        "has_responsible_role": true,
+        "recommendation": "保留资产编号以便追溯"
+      }
+    },
+    {
+      "file": "reservation.md",
+      "characters": 162,
+      "keywords": [
+        [
+          "设备预约",
+          6
+        ],
+        [
+          "预约",
+          4
+        ],
+        [
+          "记录",
+          3
+        ],
+        [
+          "时段",
+          3
+        ],
+        [
+          "系统",
+          2
+        ]
+      ],
+      "summary": [
+        "发现预约冲突时，设备预约系统应提示可选时段。",
+        "设备管理员每天检查设备预约和归还记录。"
+      ],
+      "review": {
+        "has_asset_id": false,
+        "has_responsible_role": true,
+        "recommendation": "补充资产编号字段"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "file": "bad-encoding.txt",
+      "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "file": "empty.txt",
+      "error": "空文档"
+    }
+  ],
+  "monte_carlo": {
+    "keyword": "记录",
+    "draws": 5,
+    "trials": 10000,
+    "theoretical": 0.2631997538042443,
+    "empirical": 0.2668
+  }
+}

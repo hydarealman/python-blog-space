@@ -1,0 +1,131 @@
+{
+  "assignment": 1,
+  "title": "Python 基础练习与 Excel 自动报表",
+  "python": "3.13.0",
+  "started_at": "2026-12-11T16:25:49.048964+08:00",
+  "finished_at": "2026-12-11T16:25:49.788556+08:00",
+  "duration_seconds": 0.74,
+  "status": "success",
+  "source_sha256": {
+    "basics.py": "a9e733271719d6687c4652f07b29cf9da111683221eeaea00cc05ae7e2778320",
+    "excel_report.py": "4a7aa0c2f3be2d64386ccd6d3349893e2937a8e356c2061b31e086dda2b50bbc",
+    "statistics.py": "caa438a080b671e1df41c9a33fd4d8a3cfb1914189c1915d3c464972384d58b4"
+  },
+  "results": {
+    "basics": {
+      "receipt": "校园文具店\n笔记本 2 × 8.50 = 17.00\n签字笔 3 × 2.00 = 6.00\n合计：23.00 元",
+      "temperature": {
+        "celsius": 25,
+        "fahrenheit": 77.0
+      },
+      "bmi": 22.204082,
+      "factorial_sum_10": 4037913,
+      "three_digit_numbers": [
+        123,
+        124,
+        132,
+        134,
+        142,
+        143,
+        213,
+        214,
+        231,
+        234,
+        241,
+        243,
+        312,
+        314,
+        321,
+        324,
+        341,
+        342,
+        412,
+        413,
+        421,
+        423,
+        431,
+        432
+      ],
+      "seeded_numbers": [
+        16,
+        41,
+        65,
+        66,
+        83,
+        14,
+        29,
+        77,
+        80,
+        72
+      ],
+      "demo_password": "AYKJ1UXXFWXL",
+      "geometry": "第八题：18 个方形依次旋转 20°，由 geometry 实验生成。",
+      "note": "random 用于可复现的练习；实际密码生成应使用 secrets。"
+    },
+    "excel_report": {
+      "input_rows": 16,
+      "valid_rows_all_months": 8,
+      "issue_rows": 8,
+      "month": "2026-11",
+      "monthly_orders": 7,
+      "monthly_revenue": 289.0,
+      "issues": [
+        {
+          "row": 3,
+          "reason": "同订单号内容冲突，相关记录全部隔离"
+        },
+        {
+          "row": 10,
+          "reason": "规范化后完全重复"
+        },
+        {
+          "row": 11,
+          "reason": "day is out of range for month"
+        },
+        {
+          "row": 12,
+          "reason": "必填字段缺失"
+        },
+        {
+          "row": 13,
+          "reason": "数量必须为正整数，单价必须为有限正数"
+        },
+        {
+          "row": 14,
+          "reason": "数量必须为正整数，单价必须为有限正数"
+        },
+        {
+          "row": 15,
+          "reason": "数量或单价不是数字"
+        },
+        {
+          "row": 16,
+          "reason": "同订单号内容冲突，相关记录全部隔离"
+        }
+      ]
+    },
+    "statistics": {
+      "seed": 2026,
+      "samples": [
+        {
+          "n": 200,
+          "inside": 150,
+          "pi": 3.0,
+          "absolute_error": 0.14159265358979312
+        },
+        {
+          "n": 2000,
+          "inside": 1582,
+          "pi": 3.164,
+          "absolute_error": 0.02240734641020703
+        },
+        {
+          "n": 20000,
+          "inside": 15790,
+          "pi": 3.158,
+          "absolute_error": 0.016407346410206802
+        }
+      ]
+    }
+  }
+}

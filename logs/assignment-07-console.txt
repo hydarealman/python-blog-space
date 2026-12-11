@@ -1,0 +1,84 @@
+{
+  "assignment": 7,
+  "title": "静态网页爬虫与面向对象重构",
+  "python": "3.13.0",
+  "started_at": "2026-12-11T16:25:57.413128+08:00",
+  "finished_at": "2026-12-11T16:26:04.223428+08:00",
+  "duration_seconds": 6.81,
+  "status": "success",
+  "source_sha256": {
+    "crawler.py": "cef97db7bba2f9f4f675298d18b69f06a7f75d6134411ac4ac10e7c165b8930b"
+  },
+  "results": {
+    "crawler": {
+      "books": [
+        {
+          "title": "Python 入门手记",
+          "author": "林同学",
+          "url": "books/python.html"
+        },
+        {
+          "title": "算法与日常",
+          "author": "陈同学",
+          "url": "books/algorithms.html"
+        },
+        {
+          "title": "数据观察",
+          "author": "未知作者",
+          "url": "books/data.html"
+        },
+        {
+          "title": "可视化练习",
+          "author": "周同学",
+          "url": "books/visual.html"
+        },
+        {
+          "title": "递归之美",
+          "author": "吴同学",
+          "url": "books/recursive.html"
+        },
+        {
+          "title": "文本分析实验",
+          "author": "李同学",
+          "url": "books/text.html"
+        }
+      ],
+      "events": [
+        "书目缺少标题或链接，跳过",
+        "重复书目：数据观察",
+        "翻页形成循环，已终止",
+        "处理 3 页，保留 6 条书目"
+      ],
+      "requests": [
+        {
+          "url": "http://127.0.0.1:56586/robots.txt",
+          "status": 200,
+          "elapsed": 0.0316,
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:56586/index.html",
+          "status": 200,
+          "elapsed": 0.002,
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:56586/pages/page2.html",
+          "status": 200,
+          "elapsed": 0.0023,
+          "attempt": 1
+        },
+        {
+          "url": "http://127.0.0.1:56586/pages/page3.html",
+          "status": 200,
+          "elapsed": 0.0258,
+          "attempt": 1
+        }
+      ],
+      "source": "本地三页练习站",
+      "timeout": 10,
+      "extra_retries": 3,
+      "request_interval_seconds": 2
+    }
+  }
+}

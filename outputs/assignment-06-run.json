@@ -1,0 +1,133 @@
+{
+  "assignment": 6,
+  "title": "本地文档审查与摘要 Agent",
+  "python": "3.13.0",
+  "started_at": "2026-12-11T16:25:56.405884+08:00",
+  "finished_at": "2026-12-11T16:25:56.870450+08:00",
+  "duration_seconds": 0.465,
+  "status": "success",
+  "source_sha256": {
+    "doc_agent.py": "da6d54fc97fd5474654604e5be61d068821c2aa5dadfe3bdb60e298e83b35e6e",
+    "text_analysis.py": "6a30d2917afff004a14e1d6c858db815ec228d2811fee74beecfcc415b1488a6"
+  },
+  "results": {
+    "doc_agent": {
+      "mode": "本地规则审查与抽取式摘要",
+      "reports": [
+        {
+          "file": "loan.md",
+          "characters": 145,
+          "keywords": [
+            [
+              "设备借还",
+              3
+            ],
+            [
+              "记录",
+              3
+            ],
+            [
+              "资产编号",
+              3
+            ],
+            [
+              "借出",
+              3
+            ],
+            [
+              "设备",
+              3
+            ]
+          ],
+          "summary": [
+            "设备借还必须记录资产编号、借出时间和归还时间。",
+            "设备借还记录应与设备预约记录一致。"
+          ],
+          "review": {
+            "has_asset_id": true,
+            "has_responsible_role": true,
+            "recommendation": "保留资产编号以便追溯"
+          }
+        },
+        {
+          "file": "maintenance.md",
+          "characters": 152,
+          "keywords": [
+            [
+              "设备维护",
+              5
+            ],
+            [
+              "维修工单",
+              3
+            ],
+            [
+              "记录",
+              2
+            ],
+            [
+              "设备状态",
+              2
+            ],
+            [
+              "规范",
+              1
+            ]
+          ],
+          "summary": [
+            "实验室管理需要定期汇总设备维护次数和维修工单。",
+            "设备维护记录用于分析设备故障和使用风险。"
+          ],
+          "review": {
+            "has_asset_id": true,
+            "has_responsible_role": true,
+            "recommendation": "保留资产编号以便追溯"
+          }
+        },
+        {
+          "file": "reservation.md",
+          "characters": 162,
+          "keywords": [
+            [
+              "设备预约",
+              6
+            ],
+            [
+              "预约",
+              4
+            ],
+            [
+              "记录",
+              3
+            ],
+            [
+              "时段",
+              3
+            ],
+            [
+              "系统",
+              2
+            ]
+          ],
+          "summary": [
+            "发现预约冲突时，设备预约系统应提示可选时段。",
+            "设备管理员每天检查设备预约和归还记录。"
+          ],
+          "review": {
+            "has_asset_id": false,
+            "has_responsible_role": true,
+            "recommendation": "补充资产编号字段"
+          }
+        }
+      ],
+      "errors": [],
+      "monte_carlo": {
+        "keyword": "记录",
+        "draws": 5,
+        "trials": 10000,
+        "theoretical": 0.2631997538042443,
+        "empirical": 0.2668
+      }
+    }
+  }
+}

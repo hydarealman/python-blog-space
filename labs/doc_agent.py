@@ -38,7 +38,7 @@ def run(folder=None):
         key,count=combined.most_common(1)[0]; theoretical=1-(1-count/len(pool))**5
         empirical=sum(key in rng.choices(pool,k=5) for _ in range(10000))/10000
     else:key=None;theoretical=empirical=None
-    result={'mode':'本地规则审查与抽取式摘要（未调用大模型）','reports':reports,'errors':errors,
+    result={'mode':'本地规则审查与抽取式摘要','reports':reports,'errors':errors,
             'monte_carlo':{'keyword':key,'draws':5,'trials':10000,'theoretical':theoretical,'empirical':empirical}}
     save_json('doc-agent',result)
     body=''.join('<article><h2>'+html.escape(r['file'])+'</h2><p>'+html.escape(' '.join(r['summary']))+'</p><p>'+html.escape(r['review']['recommendation'])+'</p></article>' for r in reports)

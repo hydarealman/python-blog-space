@@ -61,5 +61,162 @@
     "202601",
     "202603",
     "202604"
-  ]
+  ],
+  "slice_experiments": [
+    {
+      "expression": "a[1:8:2]",
+      "deleted_indices": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "remaining": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "expression": "a[::-2]",
+      "deleted_indices": [
+        9,
+        7,
+        5,
+        3,
+        1
+      ],
+      "remaining": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "expression": "a[8:1:-2]",
+      "deleted_indices": [
+        8,
+        6,
+        4,
+        2
+      ],
+      "remaining": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "expression": "a[100:200]",
+      "deleted_indices": [],
+      "remaining": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "hash_experiments": [
+    {
+      "object": "1",
+      "type": "int",
+      "hashable": true
+    },
+    {
+      "object": "'python'",
+      "type": "str",
+      "hashable": true
+    },
+    {
+      "object": "(1, 2)",
+      "type": "tuple",
+      "hashable": true
+    },
+    {
+      "object": "(1, [2])",
+      "type": "tuple",
+      "hashable": false
+    },
+    {
+      "object": "((1, 2), (3, 4))",
+      "type": "tuple",
+      "hashable": true
+    },
+    {
+      "object": "[1, 2]",
+      "type": "list",
+      "hashable": false
+    },
+    {
+      "object": "{1, 2}",
+      "type": "set",
+      "hashable": false
+    },
+    {
+      "object": "frozenset({1, 2})",
+      "type": "frozenset",
+      "hashable": true
+    }
+  ],
+  "deduplication": {
+    "input": [
+      3,
+      1,
+      3,
+      2,
+      1
+    ],
+    "set_sorted": [
+      1,
+      2,
+      3
+    ],
+    "loop": [
+      3,
+      1,
+      2
+    ],
+    "dictionary": [
+      3,
+      1,
+      2
+    ]
+  },
+  "course_statistics": {
+    "python": [
+      "202601",
+      "202602",
+      "202603"
+    ],
+    "math": [
+      "202602",
+      "202604"
+    ],
+    "both_count": 1,
+    "either_count": 4,
+    "only_python": [
+      "202601",
+      "202603"
+    ],
+    "only_one": [
+      "202601",
+      "202603",
+      "202604"
+    ]
+  }
 }

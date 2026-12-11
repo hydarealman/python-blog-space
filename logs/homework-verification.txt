@@ -1,0 +1,29 @@
+test_card_alignment (test_labs.CrawlerBehavior.test_card_alignment) ... ok
+test_cross_origin_stop (test_labs.CrawlerBehavior.test_cross_origin_stop) ... ok
+test_cycle_and_dedup (test_labs.CrawlerBehavior.test_cycle_and_dedup) ... ok
+test_robots_deny (test_labs.CrawlerBehavior.test_robots_deny) ... ok
+test_timeout_retry_limit (test_labs.CrawlerBehavior.test_timeout_retry_limit) ... ok
+test_abstract_is_extract (test_labs.DataProcessing.test_abstract_is_extract) ... Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\dong\AppData\Local\Temp\jieba.cache
+Loading model cost 0.438 seconds.
+Prefix dict has been built successfully.
+ok
+test_bad_document (test_labs.DataProcessing.test_bad_document) ... ok
+test_container_features (test_labs.DataProcessing.test_container_features) ... ok
+test_dashboard_filter_accounting (test_labs.DataProcessing.test_dashboard_filter_accounting) ... ok
+test_excel_accounting (test_labs.DataProcessing.test_excel_accounting) ... ok
+test_excel_normalization (test_labs.DataProcessing.test_excel_normalization) ... ok
+test_segmentation (test_labs.DataProcessing.test_segmentation) ... ok
+test_bmi (test_labs.Foundations.test_bmi) ... ok
+test_factorials (test_labs.Foundations.test_factorials) ... ok
+test_fractal_area (test_labs.Foundations.test_fractal_area) ... ok
+test_grid_shape (test_labs.Foundations.test_grid_shape) ... ok
+test_permutations (test_labs.Foundations.test_permutations) ... ok
+test_pi_reproducible (test_labs.Foundations.test_pi_reproducible) ... ok
+test_snowflake_formula_and_closure (test_labs.Foundations.test_snowflake_formula_and_closure) ... ok
+test_trajectory_validation (test_labs.Foundations.test_trajectory_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.490s
+
+OK
