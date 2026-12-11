@@ -1,0 +1,44 @@
+{
+  "books": [
+    {
+      "title": "Python 入门手记",
+      "author": "林同学",
+      "url": "books/python.html"
+    },
+    {
+      "title": "算法与日常",
+      "author": "陈同学",
+      "url": "books/algorithms.html"
+    },
+    {
+      "title": "数据观察",
+      "author": "未知作者",
+      "url": "books/data.html"
+    },
+    {
+      "title": "可视化练习",
+      "author": "周同学",
+      "url": "books/visual.html"
+    },
+    {
+      "title": "递归之美",
+      "author": "吴同学",
+      "url": "books/recursive.html"
+    },
+    {
+      "title": "文本分析实验",
+      "author": "李同学",
+      "url": "books/text.html"
+    }
+  ],
+  "events": [
+    "书目缺少标题或链接，跳过",
+    "重复书目：数据观察",
+    "翻页形成循环，已终止",
+    "处理 3 页，保留 6 条书目"
+  ],
+  "source": "自建本地三页练习站",
+  "timeout": 10,
+  "extra_retries": 3,
+  "request_interval_seconds": 2
+}

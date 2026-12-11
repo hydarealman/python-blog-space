@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>把有问题的销售记录整理成 Excel 报表 · Yaodong’s Python Lab</title><meta name="description" content="规范化、去重和隔离冲突，保留每一条异常的来源。"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到正文</a><aside class="rail"><a class="brand" href="../index.html"><span class="brandmark">y.</span><span><strong>Python Lab</strong><small>YAODONG’S NOTEBOOK</small></span></a><div class="navlabel">EXPLORE THE LAB</div><nav aria-label="主导航"><a href="../index.html" class="active" aria-current="page"><span class="navicon" aria-hidden="true">▤</span>实验手记</a><a href="../gallery.html" class=""><span class="navicon" aria-hidden="true">◇</span>图形画廊</a><a href="../dashboard.html" class=""><span class="navicon" aria-hidden="true">▥</span>数据看板</a><a href="../results.html" class=""><span class="navicon" aria-hidden="true">⌘</span>运行与交付</a><a href="../about.html" class=""><span class="navicon" aria-hidden="true">◎</span>关于与参考</a></nav><div class="railfooter"><strong>洪耀东 / Yaodong</strong><br>写下过程，也留下结果。<br>Python 程序设计 · 2026<a href="https://hydarealman.github.io/yaodong-journal/">个人技术博客</a><a href="https://github.com/hydarealman/python-blog-space">GitHub 源码仓库</a></div></aside><div class="shell"><header class="topbar"><span>学习手记<span class="slash">/</span><b>Python 程序设计</b></span><span class="author"><span class="avatar">YH</span>洪耀东</span></header><main id="main"><div class="readlayout"><article><header class="articlehead"><div class="eyebrow">LAB 10 / 数据与报表</div><h1>把有问题的销售记录整理成 Excel 报表</h1><div class="articlemeta">洪耀东 · 2026-12-11 整理 · Python 3.13.0 本机运行<br>入口：<code>python run.py excel</code></div></header><div class="prose"><h1 id="excel">把有问题的销售记录整理成 Excel 报表</h1>
+<p>自动报表最容易出错的部分往往是输入数据。本实验构造 16 条记录，主动加入重复、冲突、非法日期、缺失销售员、零数量、负单价和非数字数量。</p>
+<h2 id="_1">规范化与校验</h2>
+<p>先根据表头寻找字段位置，再清除文本两侧空格，统一日期分隔符，将数量与单价解析为 Decimal。数量必须为正整数，单价必须为有限正数，日期必须能够由标准日期解析器识别。</p>
+<p>金额使用 Decimal 计算，避免把二进制浮点误差带入金额汇总。Excel 中保留数值类型，后续仍可进行计算。</p>
+<h2 id="_2">重复与冲突采用不同规则</h2>
+<p>规范化后全部字段相同，视为重复录入，保留第一次。相同订单号出现不同内容，视为冲突，将该订单号的全部候选记录隔离，避免任意选择其中一条作为正确记录。</p>
+<p>这两种情况分别写入异常说明，并记录原始 Excel 行号和内容，方便回查。</p>
+<h2 id="_3">本次结果</h2>
+<p>16 条输入中，最终有 8 条有效记录，另外 8 条进入异常说明。有效记录有一条属于 12 月，因此 11 月统计为 <strong>7 笔订单、289.00 元</strong>。</p>
+<p>输出工作簿包含“有效明细”“月度统计”“异常说明”三个工作表。表头、冻结首行、筛选范围和列宽由脚本设置。</p>
+<pre><code class="language-text">python run.py excel
+</code></pre>
+<p>输入为 <code>data/sales-input.xlsx</code>，输出为 <code>outputs/sales-report.xlsx</code>。函数也接受自定义月份和输入文件路径。验证重点是输入条数等于有效条数加异常条数，以及月份筛选后的金额。</p><h2 id="output">本次运行展示</h2><div class="tablewrap"><table><thead><tr><th scope="col">原始行号</th><th scope="col">处理原因</th></tr></thead><tbody><tr><td>3</td><td>同订单号内容冲突，相关记录全部隔离</td></tr><tr><td>10</td><td>规范化后完全重复</td></tr><tr><td>11</td><td>day is out of range for month</td></tr><tr><td>12</td><td>必填字段缺失</td></tr><tr><td>13</td><td>数量必须为正整数，单价必须为有限正数</td></tr><tr><td>14</td><td>数量必须为正整数，单价必须为有限正数</td></tr><tr><td>15</td><td>数量或单价不是数字</td></tr><tr><td>16</td><td>同订单号内容冲突，相关记录全部隔离</td></tr></tbody></table></div><p><a href="../downloads/sales-report.xlsx">下载实际输出的 Excel 报表</a></p><details><summary>展开完整实验源码 · excel_report.py</summary><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/excel_report.py">在 GitHub 查看此文件</a></p><pre><code>from collections import defaultdict
+from datetime import datetime
+from decimal import Decimal, InvalidOperation
+import openpyxl
+from openpyxl.styles import Font, PatternFill
+from .common import DATA, OUT, save_json
+
+HEADERS=[&#x27;订单号&#x27;,&#x27;日期&#x27;,&#x27;销售员&#x27;,&#x27;产品&#x27;,&#x27;数量&#x27;,&#x27;单价&#x27;,&#x27;地区&#x27;]
+
+
+def sample_rows():
+    rows=[[f&#x27;O{i:02}&#x27;,&#x27;2026-11-05&#x27;,&#x27;林同学&#x27;,&#x27;笔记本&#x27;,i,8.5,&#x27;东区&#x27;] for i in range(1,9)]
+    return rows+[
+        [&#x27;O01&#x27;,&#x27;2026/11/05&#x27;,&#x27; 林同学 &#x27;,&#x27;笔记本&#x27;,&#x27;1&#x27;,&#x27;8.50&#x27;,&#x27;东区&#x27;],
+        [&#x27;O09&#x27;,&#x27;2026-11-31&#x27;,&#x27;林同学&#x27;,&#x27;笔记本&#x27;,2,8.5,&#x27;东区&#x27;],
+        [&#x27;O10&#x27;,&#x27;2026-11-05&#x27;,&#x27;&#x27;,&#x27;笔记本&#x27;,2,8.5,&#x27;东区&#x27;],
+        [&#x27;O11&#x27;,&#x27;2026-11-05&#x27;,&#x27;林同学&#x27;,&#x27;笔记本&#x27;,0,8.5,&#x27;东区&#x27;],
+        [&#x27;O12&#x27;,&#x27;2026-11-05&#x27;,&#x27;林同学&#x27;,&#x27;笔记本&#x27;,2,-1,&#x27;东区&#x27;],
+        [&#x27;O13&#x27;,&#x27;2026-11-05&#x27;,&#x27;林同学&#x27;,&#x27;笔记本&#x27;,&#x27;两个&#x27;,8.5,&#x27;东区&#x27;],
+        [&#x27;O02&#x27;,&#x27;2026-11-05&#x27;,&#x27;林同学&#x27;,&#x27;笔记本&#x27;,99,8.5,&#x27;东区&#x27;],
+        [&#x27;O14&#x27;,&#x27;2026-12-01&#x27;,&#x27;林同学&#x27;,&#x27;签字笔&#x27;,3,2,&#x27;西区&#x27;]]
+
+
+def normalize(row):
+    if len(row)!=7:raise ValueError(&#x27;字段数错误&#x27;)
+    order,date,seller,product,qty,price,region=row
+    if any(v is None or not str(v).strip() for v in (order,date,seller,product,region)):
+        raise ValueError(&#x27;必填字段缺失&#x27;)
+    parsed=datetime.strptime(str(date).strip().replace(&#x27;/&#x27;,&#x27;-&#x27;),&#x27;%Y-%m-%d&#x27;).date()
+    try:q,p=Decimal(str(qty)),Decimal(str(price))
+    except InvalidOperation:raise ValueError(&#x27;数量或单价不是数字&#x27;) from None
+    if not q.is_finite() or not p.is_finite() or q&lt;=0 or q!=q.to_integral_value() or p&lt;=0:
+        raise ValueError(&#x27;数量必须为正整数，单价必须为有限正数&#x27;)
+    return (str(order).strip(),parsed.isoformat(),str(seller).strip(),str(product).strip(),int(q),p,str(region).strip())
+
+
+def clean(rows):
+    candidates=[];issues=[];seen=set();by_order=defaultdict(set)
+    for line,row in enumerate(rows,2):
+        try:n=normalize(row)
+        except (ValueError,TypeError) as exc:issues.append([line,str(exc),str(row)]);continue
+        if n in seen:issues.append([line,&#x27;规范化后完全重复&#x27;,str(row)]);continue
+        seen.add(n);candidates.append((line,n));by_order[n[0]].add(n)
+    valid=[]
+    for line,n in candidates:
+        if len(by_order[n[0]])&gt;1:issues.append([line,&#x27;同订单号内容冲突，相关记录全部隔离&#x27;,str(n)])
+        else:valid.append(n)
+    return valid,issues
+
+
+def run(month=&#x27;2026-11&#x27;, source=None):
+    datetime.strptime(month+&#x27;-01&#x27;,&#x27;%Y-%m-%d&#x27;)
+    if source is None:
+        source=DATA/&#x27;sales-input.xlsx&#x27;; wb=openpyxl.Workbook();ws=wb.active;ws.title=&#x27;销售记录&#x27;;ws.append(HEADERS)
+        for row in sample_rows():ws.append(row)
+        wb.save(source)
+    wb=openpyxl.load_workbook(source,data_only=True);ws=wb.active
+    header=[c.value for c in ws[1]]
+    if set(HEADERS)-set(header):raise ValueError(&#x27;输入表缺少必要字段&#x27;)
+    rows=[[r[header.index(h)] for h in HEADERS] for r in ws.iter_rows(min_row=2,values_only=True)]
+    valid,issues=clean(rows);selected=[r for r in valid if r[1].startswith(month)]
+    book=openpyxl.Workbook();detail=book.active;detail.title=&#x27;有效明细&#x27;;detail.append(HEADERS+[&#x27;金额&#x27;])
+    for r in valid:detail.append(list(r)+[r[4]*r[5]])
+    summary=book.create_sheet(&#x27;月度统计&#x27;);summary.append([&#x27;统计月份&#x27;,&#x27;有效订单数&#x27;,&#x27;销售总额&#x27;]);total=sum((r[4]*r[5] for r in selected),Decimal(0));summary.append([month,len(selected),total])
+    bad=book.create_sheet(&#x27;异常说明&#x27;);bad.append([&#x27;原始行号&#x27;,&#x27;原因&#x27;,&#x27;原始内容&#x27;])
+    for issue in sorted(issues):bad.append(issue)
+    for sheet in book:
+        sheet.freeze_panes=&#x27;A2&#x27;;sheet.auto_filter.ref=sheet.dimensions
+        for c in sheet[1]:c.font=Font(color=&#x27;FFFFFF&#x27;,bold=True);c.fill=PatternFill(&#x27;solid&#x27;,fgColor=&#x27;2161ED&#x27;)
+        for col in sheet.columns:sheet.column_dimensions[col[0].column_letter].width=min(65,max(15,max(len(str(c.value or &#x27;&#x27;)) for c in col)+2))
+    book.save(OUT/&#x27;sales-report.xlsx&#x27;)
+    result={&#x27;input_rows&#x27;:len(rows),&#x27;valid_rows_all_months&#x27;:len(valid),&#x27;issue_rows&#x27;:len(issues),&#x27;month&#x27;:month,&#x27;monthly_orders&#x27;:len(selected),&#x27;monthly_revenue&#x27;:float(total),&#x27;issues&#x27;:[{&#x27;row&#x27;:r,&#x27;reason&#x27;:reason} for r,reason,_ in sorted(issues)]}
+    save_json(&#x27;excel-report&#x27;,result);return result
+</code></pre></details></div><div class="source">任务参考：<a href="https://blog.csdn.net/2601_95851790/article/details/170548962">Ice_. 的对应实验文章</a>；<a href="https://blog.csdn.net/2501_92105427?spm=1000.2115.3001.5343">Lya112233 的实验目录</a>。根据可访问内容整理知识点，源码、数据与文章在本项目独立实现；原题缺失处已在文中说明。<a href="../about.html">查看参考范围</a>。</div><div class="prevnext"><a href="09-dashboard.html">上一篇实验</a><a href="11-agent.html">下一篇实验</a></div></article><aside class="toc"><strong>本篇内容</strong><div class="toc">
+<ul>
+<li><a href="#excel">把有问题的销售记录整理成 Excel 报表</a><ul>
+<li><a href="#_1">规范化与校验</a></li>
+<li><a href="#_2">重复与冲突采用不同规则</a></li>
+<li><a href="#_3">本次结果</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<a href="#output">本次运行展示</a><a href="../downloads/python-lab-source.zip">下载完整项目</a></aside></div></main><footer class="footer"><span>© 2026 洪耀东 · Yaodong’s Python Lab</span><span>静态阅读 · 本地资源 · GitHub Pages</span><a href="../about.html">参考与复现说明</a></footer></div></body></html>

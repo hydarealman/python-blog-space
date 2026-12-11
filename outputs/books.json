@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Python 入门手记",
+    "author": "林同学",
+    "url": "books/python.html"
+  },
+  {
+    "title": "算法与日常",
+    "author": "陈同学",
+    "url": "books/algorithms.html"
+  },
+  {
+    "title": "数据观察",
+    "author": "未知作者",
+    "url": "books/data.html"
+  },
+  {
+    "title": "可视化练习",
+    "author": "周同学",
+    "url": "books/visual.html"
+  },
+  {
+    "title": "递归之美",
+    "author": "吴同学",
+    "url": "books/recursive.html"
+  },
+  {
+    "title": "文本分析实验",
+    "author": "李同学",
+    "url": "books/text.html"
+  }
+]

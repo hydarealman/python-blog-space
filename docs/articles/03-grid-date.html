@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>田字格与七段数码管：先建立规则 · Yaodong’s Python Lab</title><meta name="description" content="从字符网格到日期显示，用参数表达图形的结构。"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到正文</a><aside class="rail"><a class="brand" href="../index.html"><span class="brandmark">y.</span><span><strong>Python Lab</strong><small>YAODONG’S NOTEBOOK</small></span></a><div class="navlabel">EXPLORE THE LAB</div><nav aria-label="主导航"><a href="../index.html" class="active" aria-current="page"><span class="navicon" aria-hidden="true">▤</span>实验手记</a><a href="../gallery.html" class=""><span class="navicon" aria-hidden="true">◇</span>图形画廊</a><a href="../dashboard.html" class=""><span class="navicon" aria-hidden="true">▥</span>数据看板</a><a href="../results.html" class=""><span class="navicon" aria-hidden="true">⌘</span>运行与交付</a><a href="../about.html" class=""><span class="navicon" aria-hidden="true">◎</span>关于与参考</a></nav><div class="railfooter"><strong>洪耀东 / Yaodong</strong><br>写下过程，也留下结果。<br>Python 程序设计 · 2026<a href="https://hydarealman.github.io/yaodong-journal/">个人技术博客</a><a href="https://github.com/hydarealman/python-blog-space">GitHub 源码仓库</a></div></aside><div class="shell"><header class="topbar"><span>学习手记<span class="slash">/</span><b>Python 程序设计</b></span><span class="author"><span class="avatar">YH</span>洪耀东</span></header><main id="main"><div class="readlayout"><article><header class="articlehead"><div class="eyebrow">LAB 03 / 图形与算法</div><h1>田字格与七段数码管：先建立规则</h1><div class="articlemeta">洪耀东 · 2026-12-11 整理 · Python 3.13.0 本机运行<br>入口：<code>python run.py geometry</code></div></header><div class="prose"><h1 id="_1">田字格与七段数码管：先建立规则</h1>
+<p>田字格和数码管看起来不同，但都可以先写出结构，再把结构转换成字符或线段。</p>
+<h2 id="_2">参数化田字格</h2>
+<p>参考实验要求涉及 4×4 字符田字格，并推广到 N×N。这里把 N 定义为每行小格的数量，再分别传入格内宽度和格内高度，避免把网格规模与字符尺寸混在一起。</p>
+<pre><code class="language-python">edge = '+' + ('-' * width + '+') * n
+middle = '|' + (' ' * width + '|') * n
+</code></pre>
+<p>边界只在最左端单独放一个 <code>+</code>，之后每次重复一段横线和一个连接点，避免相邻格之间出现两个 <code>+</code>。</p>
+<p>当 n=3、格内宽度为 2、高度为 1 时，输出是 7 行、每行 10 个字符。一般情况下，行数是 <code>n×(height+1)+1</code>，列数是 <code>n×(width+1)+1</code>。固定格内尺寸后，输出字符总量随 n 的平方增长。</p>
+<h2 id="_3">七段数码管</h2>
+<p>把七条线段命名为 a～g，为 0～9 建立亮灯集合。绘制某个数字时，遍历七条线段：集合中的线段用蓝色，其余线段用浅灰色显示。数字之间只增加坐标偏移，不重复写绘图规则。</p>
+<p>实验日期固定为 <strong>2026-12-11</strong>，保证重新运行时图像内容一致。它不是实时日期组件。年度、月份、日期之间增加额外间距，帮助阅读。</p>
+<h2 id="_4">运行与验证</h2>
+<pre><code class="language-text">python run.py geometry
+</code></pre>
+<p>字符格保存在 <code>outputs/grid.txt</code>，日期图保存在 <code>outputs/digital-date.png</code>。测试同时检查行列数量和边界连接点数量，验证参数推广后结构仍然正确。</p><h2 id="output">本次运行展示</h2><figure><img src="../assets/images/digital-date.png" alt="田字格与七段数码管：先建立规则的 Python 运行结果图" width="1400" loading="lazy"><figcaption>本项目实际运行生成的图像 · 对应完整结果可在运行与交付页下载。</figcaption></figure><pre>+----+----+----+----+
+|    |    |    |    |
+|    |    |    |    |
++----+----+----+----+
+|    |    |    |    |
+|    |    |    |    |
++----+----+----+----+
+|    |    |    |    |
+|    |    |    |    |
++----+----+----+----+
+|    |    |    |    |
+|    |    |    |    |
++----+----+----+----+</pre><details><summary>展开完整实验源码 · geometry.py</summary><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/geometry.py">在 GitHub 查看此文件</a></p><pre><code>&quot;&quot;&quot;同一份画笔轨迹既可用 Matplotlib 导出，也可交给 Turtle 回放。&quot;&quot;&quot;
+import math
+from dataclasses import dataclass, field
+from .common import COLORS, plt, save_fig, save_json, DATA
+
+
+@dataclass
+class Pen:
+    x: float = 0
+    y: float = 0
+    heading: float = 0
+    color: str = COLORS[0]
+    segments: list = field(default_factory=list)
+
+    def forward(self, length):
+        a = math.radians(self.heading)
+        x, y = self.x + length * math.cos(a), self.y + length * math.sin(a)
+        self.segments.append(((self.x, self.y), (x, y), self.color))
+        self.x, self.y = x, y
+
+    def left(self, angle):
+        self.heading += angle
+
+
+def koch(pen, length, order):
+    if order == 0:
+        pen.forward(length)
+    else:
+        for angle in (60, -120, 60, 0):
+            koch(pen, length / 3, order - 1)
+            pen.left(angle)
+
+
+def snowflake(order=3, length=300):
+    if not isinstance(order, int) or isinstance(order, bool) or not 0 &lt;= order &lt;= 6:
+        raise ValueError(&#x27;阶数必须为 0～6 的整数&#x27;)
+    if not math.isfinite(length) or length &lt;= 0:
+        raise ValueError(&#x27;边长必须为有限正数&#x27;)
+    pen = Pen()
+    for _ in range(3):
+        koch(pen, length, order)
+        pen.left(-120)
+    return pen
+
+
+def grid(n=4, width=4, height=2):
+    if any(not isinstance(v, int) or isinstance(v, bool) or v &lt; 1 for v in (n, width, height)):
+        raise ValueError(&#x27;网格数、格内宽高必须为正整数&#x27;)
+    edge = &#x27;+&#x27; + (&#x27;-&#x27; * width + &#x27;+&#x27;) * n
+    middle = &#x27;|&#x27; + (&#x27; &#x27; * width + &#x27;|&#x27;) * n
+    return &#x27;\n&#x27;.join([row for _ in range(n) for row in [edge] + [middle] * height] + [edge])
+
+
+def rotating_squares():
+    pen = Pen()
+    for i in range(18):
+        pen.color = COLORS[i % len(COLORS)]
+        for _ in range(4):
+            pen.forward(100)
+            pen.left(90)
+        pen.left(20)
+    return pen
+
+
+def basics_paths():
+    snake = Pen()
+    for i in range(180):
+        x = i * 2
+        y = 30 * math.sin(i * math.pi / 45)
+        snake.segments.append(((snake.x, snake.y), (x, y), COLORS[0]))
+        snake.x, snake.y = x, y
+    triangle = Pen()
+    for _ in range(3):
+        triangle.forward(180); triangle.left(120)
+    stacked = Pen()
+    for shift in (0, 110):
+        stacked.x, stacked.y = shift, 0
+        for _ in range(3):
+            stacked.forward(180); stacked.left(120)
+    spiral = Pen()
+    for i in range(1, 61):
+        spiral.color = COLORS[i % 5]; spiral.forward(4 * i); spiral.left(90)
+    return [snake, triangle, stacked, spiral]
+
+
+def read_trajectory(path):
+    rows = []
+    for line_no, raw in enumerate(path.read_text(encoding=&#x27;utf-8-sig&#x27;).splitlines(), 1):
+        if not raw.strip() or raw.lstrip().startswith(&#x27;#&#x27;):
+            continue
+        parts = raw.split(&#x27;,&#x27;)
+        if len(parts) != 6:
+            raise ValueError(f&#x27;第 {line_no} 行应为 距离,转向,角度,R,G,B 六列&#x27;)
+        try:
+            distance, turn, angle, r, g, b = map(float, parts)
+        except ValueError:
+            raise ValueError(f&#x27;第 {line_no} 行存在非数值字段&#x27;) from None
+        if not all(math.isfinite(v) for v in (distance, turn, angle, r, g, b)) or distance &lt; 0 or turn not in (1, -1) or not all(0 &lt;= c &lt;= 1 for c in (r, g, b)):
+            raise ValueError(f&#x27;第 {line_no} 行距离、方向或 RGB 越界&#x27;)
+        rows.append((distance, turn, angle, r, g, b))
+    if not rows:
+        raise ValueError(&#x27;轨迹文件没有有效数据&#x27;)
+    pen = Pen()
+    for distance, turn, angle, r, g, b in rows:
+        pen.color = (r, g, b); pen.forward(distance); pen.left(turn * angle)
+    return pen
+
+
+SEGMENTS = {&#x27;a&#x27;:((0,2),(1,2)), &#x27;b&#x27;:((1,2),(1,1)), &#x27;c&#x27;:((1,1),(1,0)),
+            &#x27;d&#x27;:((1,0),(0,0)), &#x27;e&#x27;:((0,0),(0,1)), &#x27;f&#x27;:((0,1),(0,2)), &#x27;g&#x27;:((0,1),(1,1))}
+DIGITS = dict(zip(&#x27;0123456789&#x27;, [&#x27;abcdef&#x27;,&#x27;bc&#x27;,&#x27;abged&#x27;,&#x27;abgcd&#x27;,&#x27;fgbc&#x27;,&#x27;afgcd&#x27;,&#x27;afgecd&#x27;,&#x27;abc&#x27;,&#x27;abcdefg&#x27;,&#x27;abfgcd&#x27;]))
+
+
+def draw_path(ax, pen):
+    from matplotlib.collections import LineCollection
+    ax.add_collection(LineCollection([(a,b) for a,b,c in pen.segments], colors=[c for a,b,c in pen.segments], linewidths=1.4))
+    ax.autoscale(); ax.set_aspect(&#x27;equal&#x27;); ax.axis(&#x27;off&#x27;)
+
+
+def run():
+    fig, axs = plt.subplots(2, 3, figsize=(14, 9))
+    for ax, pen, title in zip(axs.flat, basics_paths() + [rotating_squares(), read_trajectory(DATA/&#x27;trajectory.txt&#x27;)], [&#x27;正弦蟒蛇轨迹（参数曲线）&#x27;,&#x27;等边三角形&#x27;,&#x27;叠放三角形&#x27;,&#x27;方形螺旋&#x27;,&#x27;旋转方形 · 18 × 20°&#x27;,&#x27;数据驱动五角星&#x27;]):
+        draw_path(ax, pen); ax.set_title(title, pad=18)
+    fig.suptitle(&#x27;Python 画笔实验室 / 循环、坐标与轨迹&#x27;, fontsize=20)
+    save_fig(fig, &#x27;turtle-gallery&#x27;)
+    fig, axs = plt.subplots(2, 3, figsize=(13, 8))
+    stats=[]
+    for n, ax in enumerate(axs.flat):
+        p=snowflake(n); draw_path(ax,p); ax.set_title(f&#x27;{n} 阶 · {len(p.segments):,} 条线段&#x27;)
+        stats.append({&#x27;order&#x27;:n,&#x27;segments&#x27;:len(p.segments),&#x27;perimeter&#x27;:900*(4/3)**n,&#x27;closure_error&#x27;:math.hypot(p.x,p.y)})
+    fig.suptitle(&#x27;科赫雪花 / 递归使局部规则生长&#x27;, fontsize=20)
+    save_fig(fig,&#x27;koch&#x27;); save_json(&#x27;koch&#x27;,stats)
+    fig, ax = plt.subplots(figsize=(14, 4))
+    for i, ch in enumerate(&#x27;20261211&#x27;):
+        for name, (a,b) in SEGMENTS.items():
+            active=name in DIGITS[ch]; dx=i*1.6+(0.5 if i&gt;=4 else 0)+(0.5 if i&gt;=6 else 0)
+            ax.plot([a[0]+dx,b[0]+dx],[a[1],b[1]],color=COLORS[0] if active else &#x27;#e1e8f3&#x27;,lw=8,solid_capstyle=&#x27;round&#x27;)
+    ax.set_aspect(&#x27;equal&#x27;); ax.axis(&#x27;off&#x27;); ax.set_title(&#x27;七段数码管 · 固定实验日期 2026-12-11&#x27;,pad=28)
+    save_fig(fig,&#x27;digital-date&#x27;)
+    from .common import OUT
+    (OUT/&#x27;grid.txt&#x27;).write_text(grid(),encoding=&#x27;utf-8&#x27;)
+    return {&#x27;koch&#x27;:stats,&#x27;trajectory_segments&#x27;:len(read_trajectory(DATA/&#x27;trajectory.txt&#x27;).segments)}
+
+
+def show_turtle(mode=&#x27;koch&#x27;, close_after=None):
+    # Windows venv 的 Tk 库位于基础 Python 安装目录；只使用实际存在的安装文件。
+    import os
+    import sys
+    from pathlib import Path
+    for variable, library in [(&#x27;TCL_LIBRARY&#x27;,&#x27;tcl8.6&#x27;),(&#x27;TK_LIBRARY&#x27;,&#x27;tk8.6&#x27;)]:
+        folder=Path(sys.base_prefix)/&#x27;tcl&#x27;/library
+        if sys.platform==&#x27;win32&#x27; and folder.is_dir():os.environ.setdefault(variable,str(folder))
+    import turtle
+    pen = snowflake(3) if mode==&#x27;koch&#x27; else read_trajectory(DATA/&#x27;trajectory.txt&#x27;) if mode==&#x27;trajectory&#x27; else rotating_squares()
+    screen=turtle.Screen(); screen.setup(1000,800); screen.title(&#x27;Python 实验室 · &#x27;+mode); screen.tracer(0)
+    t=turtle.Turtle(); t.hideturtle(); t.pensize(2)
+    for a,b,c in pen.segments:
+        t.penup(); t.goto(*a); t.pendown(); t.pencolor(c); t.goto(*b)
+    screen.update()
+    if close_after:
+        screen.ontimer(screen.bye, close_after)
+    screen.mainloop()
+</code></pre></details></div><div class="source">任务参考：<a href="https://blog.csdn.net/2601_95851790/article/details/170744584">Ice_. 的对应实验文章</a>；<a href="https://blog.csdn.net/2501_92105427?spm=1000.2115.3001.5343">Lya112233 的实验目录</a>。根据可访问内容整理知识点，源码、数据与文章在本项目独立实现；原题缺失处已在文中说明。<a href="../about.html">查看参考范围</a>。</div><div class="prevnext"><a href="02-turtle.html">上一篇实验</a><a href="04-koch.html">下一篇实验</a></div></article><aside class="toc"><strong>本篇内容</strong><div class="toc">
+<ul>
+<li><a href="#_1">田字格与七段数码管：先建立规则</a><ul>
+<li><a href="#_2">参数化田字格</a></li>
+<li><a href="#_3">七段数码管</a></li>
+<li><a href="#_4">运行与验证</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<a href="#output">本次运行展示</a><a href="../downloads/python-lab-source.zip">下载完整项目</a></aside></div></main><footer class="footer"><span>© 2026 洪耀东 · Yaodong’s Python Lab</span><span>静态阅读 · 本地资源 · GitHub Pages</span><a href="../about.html">参考与复现说明</a></footer></div></body></html>

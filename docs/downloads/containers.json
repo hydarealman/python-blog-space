@@ -1,0 +1,65 @@
+{
+  "slice_delete": [
+    1,
+    3,
+    5,
+    7,
+    9
+  ],
+  "unsafe_delete": [
+    1,
+    3,
+    2
+  ],
+  "safe_filter": [
+    1,
+    3
+  ],
+  "shallow_copy": {
+    "original": [
+      [
+        1,
+        9
+      ],
+      [
+        2
+      ]
+    ],
+    "copy": [
+      [
+        1,
+        9
+      ],
+      [
+        2
+      ]
+    ],
+    "same_outer": false,
+    "same_inner": true
+  },
+  "tuple_hashable": true,
+  "tuple_with_list_hashable": false,
+  "ordered_unique": [
+    3,
+    1,
+    2
+  ],
+  "intersection": [
+    "202602"
+  ],
+  "union": [
+    "202601",
+    "202602",
+    "202603",
+    "202604"
+  ],
+  "difference": [
+    "202601",
+    "202603"
+  ],
+  "symmetric_difference": [
+    "202601",
+    "202603",
+    "202604"
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "order": 0,
+    "segments": 3,
+    "perimeter": 900.0,
+    "closure_error": 1.0247593068766006e-13
+  },
+  {
+    "order": 1,
+    "segments": 12,
+    "perimeter": 1200.0,
+    "closure_error": 4.4938668397781776e-14
+  },
+  {
+    "order": 2,
+    "segments": 48,
+    "perimeter": 1600.0,
+    "closure_error": 1.2680749462088235e-13
+  },
+  {
+    "order": 3,
+    "segments": 192,
+    "perimeter": 2133.333333333333,
+    "closure_error": 1.4434743880513636e-13
+  },
+  {
+    "order": 4,
+    "segments": 768,
+    "perimeter": 2844.444444444444,
+    "closure_error": 8.484457719368171e-14
+  },
+  {
+    "order": 5,
+    "segments": 3072,
+    "perimeter": 3792.5925925925912,
+    "closure_error": 3.1064825866535594e-14
+  }
+]

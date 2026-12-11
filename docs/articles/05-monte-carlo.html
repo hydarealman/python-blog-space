@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>用随机投点估计圆周率 · Yaodong’s Python Lab</title><meta name="description" content="固定随机种子，比较三个样本规模的估计值与误差。"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到正文</a><aside class="rail"><a class="brand" href="../index.html"><span class="brandmark">y.</span><span><strong>Python Lab</strong><small>YAODONG’S NOTEBOOK</small></span></a><div class="navlabel">EXPLORE THE LAB</div><nav aria-label="主导航"><a href="../index.html" class="active" aria-current="page"><span class="navicon" aria-hidden="true">▤</span>实验手记</a><a href="../gallery.html" class=""><span class="navicon" aria-hidden="true">◇</span>图形画廊</a><a href="../dashboard.html" class=""><span class="navicon" aria-hidden="true">▥</span>数据看板</a><a href="../results.html" class=""><span class="navicon" aria-hidden="true">⌘</span>运行与交付</a><a href="../about.html" class=""><span class="navicon" aria-hidden="true">◎</span>关于与参考</a></nav><div class="railfooter"><strong>洪耀东 / Yaodong</strong><br>写下过程，也留下结果。<br>Python 程序设计 · 2026<a href="https://hydarealman.github.io/yaodong-journal/">个人技术博客</a><a href="https://github.com/hydarealman/python-blog-space">GitHub 源码仓库</a></div></aside><div class="shell"><header class="topbar"><span>学习手记<span class="slash">/</span><b>Python 程序设计</b></span><span class="author"><span class="avatar">YH</span>洪耀东</span></header><main id="main"><div class="readlayout"><article><header class="articlehead"><div class="eyebrow">LAB 05 / 图形与算法</div><h1>用随机投点估计圆周率</h1><div class="articlemeta">洪耀东 · 2026-12-11 整理 · Python 3.13.0 本机运行<br>入口：<code>python run.py pi</code></div></header><div class="prose"><h1 id="_1">用随机投点估计圆周率</h1>
+<p>在边长为 1 的正方形中均匀投点，满足 <code>x²+y²≤1</code> 的点落在四分之一单位圆内。圆内点所占比例近似为 π/4，因此可以用 <code>4×圆内点数/总点数</code> 估计 π。</p>
+<h2 id="_2">实现过程</h2>
+<p>实验使用 <code>random.Random(2026)</code>，从单位区间分别生成 x、y。程序保留每个点及其内外判断，一方面计算估计值，另一方面给散点图着色。用于估计的只有点数，<code>math.pi</code> 只在最后计算误差。</p>
+<h2 id="_3">本次运行结果</h2>
+<table>
+<thead>
+<tr>
+<th>投点数</th>
+<th>圆内点数</th>
+<th>估计值</th>
+<th>绝对误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>150</td>
+<td>3.0000</td>
+<td>0.141593</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>1,582</td>
+<td>3.1640</td>
+<td>0.022407</td>
+</tr>
+<tr>
+<td>20,000</td>
+<td>15,790</td>
+<td>3.1580</td>
+<td>0.016407</td>
+</tr>
+</tbody>
+</table>
+<p>三个规模使用同一随机序列的前缀，便于比较。固定种子后的这一次结果中，误差随点数增加而减小，但不能据此断言每次扩大样本误差都会减小。</p>
+<h2 id="_4">如何理解误差</h2>
+<p>圆内判断是一次伯努利试验，样本比例本身存在波动。增加样本会降低典型波动尺度，其标准误差大致随 <code>1/√N</code> 缩小；某次有限样本的误差仍可能反弹。因此，固定种子用于复现，重复多个独立种子则更适合观察估计量的分布。</p>
+<h2 id="_5">运行方式</h2>
+<pre><code class="language-text">python run.py pi
+</code></pre>
+<p>结果图包含投点分布与三个样本规模的估计值对比。总点数为 0、负数或非整数时，函数会直接报告输入错误。</p><h2 id="output">本次运行展示</h2><figure><img src="../assets/images/monte-carlo.png" alt="用随机投点估计圆周率的 Python 运行结果图" width="1400" loading="lazy"><figcaption>本项目实际运行生成的图像 · 对应完整结果可在运行与交付页下载。</figcaption></figure><details><summary>展开完整实验源码 · statistics.py</summary><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/statistics.py">在 GitHub 查看此文件</a></p><pre><code>import math
+import random
+from .common import COLORS, plt, save_fig, save_json
+
+
+def estimate_pi(total=20000, seed=2026):
+    if not isinstance(total, int) or isinstance(total, bool) or total &lt; 1:
+        raise ValueError(&#x27;投点数必须为正整数&#x27;)
+    rng=random.Random(seed)
+    points=[(rng.random(),rng.random()) for _ in range(total)]
+    inside=[x*x+y*y&lt;=1 for x,y in points]
+    return points, inside, 4*sum(inside)/total
+
+
+def run():
+    points,inside,value=estimate_pi()
+    fig,axs=plt.subplots(1,2,figsize=(13,5))
+    for flag,color,label in [(True,COLORS[0],&#x27;圆内&#x27;),(False,COLORS[2],&#x27;圆外&#x27;)]:
+        chosen=[p for p,f in zip(points,inside) if f==flag]
+        axs[0].scatter([p[0] for p in chosen],[p[1] for p in chosen],s=1,c=color,label=label,alpha=.5)
+    theta=[i*math.pi/400 for i in range(201)]
+    axs[0].plot([math.cos(t) for t in theta],[math.sin(t) for t in theta],c=&#x27;#163250&#x27;,lw=2)
+    axs[0].set_aspect(&#x27;equal&#x27;); axs[0].legend(markerscale=5);axs[0].set_title(f&#x27;20,000 个点 · π ≈ {value:.5f}&#x27;)
+    counts=[200,2000,20000]
+    values=[estimate_pi(n)[2] for n in counts]
+    axs[1].plot(counts,values,&#x27;o-&#x27;,color=COLORS[0],label=&#x27;固定种子估计值&#x27;);axs[1].axhline(math.pi,c=COLORS[2],ls=&#x27;--&#x27;,label=&#x27;math.pi&#x27;)
+    axs[1].set_xscale(&#x27;log&#x27;);axs[1].set_xlabel(&#x27;投点数量（对数轴）&#x27;);axs[1].set_title(&#x27;同一随机序列的前缀比较&#x27;);axs[1].legend()
+    fig.tight_layout();save_fig(fig,&#x27;monte-carlo&#x27;)
+    result={&#x27;seed&#x27;:2026,&#x27;samples&#x27;:[{&#x27;n&#x27;:n,&#x27;inside&#x27;:sum(estimate_pi(n)[1]),&#x27;pi&#x27;:v,&#x27;absolute_error&#x27;:abs(v-math.pi)} for n,v in zip(counts,values)]}
+    save_json(&#x27;monte-carlo&#x27;,result);return result
+</code></pre></details></div><div class="source">任务参考：<a href="https://blog.csdn.net/2601_95851790/article/details/170744480">Ice_. 的对应实验文章</a>；<a href="https://blog.csdn.net/2501_92105427?spm=1000.2115.3001.5343">Lya112233 的实验目录</a>。根据可访问内容整理知识点，源码、数据与文章在本项目独立实现；原题缺失处已在文中说明。<a href="../about.html">查看参考范围</a>。</div><div class="prevnext"><a href="04-koch.html">上一篇实验</a><a href="06-containers.html">下一篇实验</a></div></article><aside class="toc"><strong>本篇内容</strong><div class="toc">
+<ul>
+<li><a href="#_1">用随机投点估计圆周率</a><ul>
+<li><a href="#_2">实现过程</a></li>
+<li><a href="#_3">本次运行结果</a></li>
+<li><a href="#_4">如何理解误差</a></li>
+<li><a href="#_5">运行方式</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<a href="#output">本次运行展示</a><a href="../downloads/python-lab-source.zip">下载完整项目</a></aside></div></main><footer class="footer"><span>© 2026 洪耀东 · Yaodong’s Python Lab</span><span>静态阅读 · 本地资源 · GitHub Pages</span><a href="../about.html">参考与复现说明</a></footer></div></body></html>

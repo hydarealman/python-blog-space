@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>做一张指标与明细一致的数据看板 · Yaodong’s Python Lab</title><meta name="description" content="两家校园便利店、180 笔模拟订单与可以交叉筛选的页面。"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到正文</a><aside class="rail"><a class="brand" href="../index.html"><span class="brandmark">y.</span><span><strong>Python Lab</strong><small>YAODONG’S NOTEBOOK</small></span></a><div class="navlabel">EXPLORE THE LAB</div><nav aria-label="主导航"><a href="../index.html" class="active" aria-current="page"><span class="navicon" aria-hidden="true">▤</span>实验手记</a><a href="../gallery.html" class=""><span class="navicon" aria-hidden="true">◇</span>图形画廊</a><a href="../dashboard.html" class=""><span class="navicon" aria-hidden="true">▥</span>数据看板</a><a href="../results.html" class=""><span class="navicon" aria-hidden="true">⌘</span>运行与交付</a><a href="../about.html" class=""><span class="navicon" aria-hidden="true">◎</span>关于与参考</a></nav><div class="railfooter"><strong>洪耀东 / Yaodong</strong><br>写下过程，也留下结果。<br>Python 程序设计 · 2026<a href="https://hydarealman.github.io/yaodong-journal/">个人技术博客</a><a href="https://github.com/hydarealman/python-blog-space">GitHub 源码仓库</a></div></aside><div class="shell"><header class="topbar"><span>学习手记<span class="slash">/</span><b>Python 程序设计</b></span><span class="author"><span class="avatar">YH</span>洪耀东</span></header><main id="main"><div class="readlayout"><article><header class="articlehead"><div class="eyebrow">LAB 09 / 数据与报表</div><h1>做一张指标与明细一致的数据看板</h1><div class="articlemeta">洪耀东 · 2026-12-11 整理 · Python 3.13.0 本机运行<br>入口：<code>python run.py dashboard</code></div></header><div class="prose"><h1 id="_1">做一张指标与明细一致的数据看板</h1>
+<p>本实验选择校园便利店作为模拟场景，生成 180 笔销售记录，覆盖两家门店、三个品类和 2026 年 11 月。数据完全用于课程练习，不代表真实经营情况。</p>
+<h2 id="_2">先确定统计口径</h2>
+<p>每行代表一笔独立订单。销售额是数量乘以单价，毛利是数量乘以单价与成本之差，毛利率是总毛利除以总销售额，不能直接平均每笔订单的毛利率。</p>
+<p>全部数据的统计结果为：<strong>180 笔订单、860 件商品、销售额 4,312.50 元、毛利 1,713.70 元、毛利率约 39.74%</strong>。</p>
+<h2 id="python">从 Python 结果到网页交互</h2>
+<p>Python 生成 CSV、JSON 和统计图。在线实验页读取仓库中的同一份 JSON，按门店、品类和日期区间筛选，然后用筛选后的数组重新计算指标、趋势、品类比较和明细。</p>
+<p>网页上的筛选由 JavaScript 执行。GitHub Pages 上没有运行 Python 服务器，访问者也不需要安装 Python。点击导出时，下载的是当前筛选结果，而不是全量原始数据。</p>
+<h2 id="_3">空结果也需要定义</h2>
+<p>日期起止倒置时会提示修正；合法区间筛选到零条数据时，指标为 0，毛利率为 0，并显示空状态。结果数量通过 <code>aria-live</code> 通知辅助技术，图形旁也保留数值明细。</p>
+<h2 id="_4">补充：学生成绩主题</h2>
+<p>第一个参考博客使用学生成绩主题。本项目另外生成 24 条自编成绩记录与单科平均分图，保存在 <code>student-data.csv</code> 与 <code>student-dashboard.png</code>。两套数据独立展示，避免混用统计口径。</p>
+<pre><code class="language-text">python run.py dashboard
+</code></pre><h2 id="output">本次运行展示</h2><figure><img src="../assets/images/dashboard.png" alt="做一张指标与明细一致的数据看板的 Python 运行结果图" width="1400" loading="lazy"><figcaption>本项目实际运行生成的图像 · 对应完整结果可在运行与交付页下载。</figcaption></figure><p><a class="button primary" href="../dashboard.html">打开交互数据看板</a></p><figure><img src="../assets/images/student-dashboard.png" alt="24 条模拟学生成绩的单科平均分"><figcaption>补充主题：学生成绩统计。</figcaption></figure><figure><img src="../assets/screenshots/dashboard-desktop.jpg" alt="本项目页面的实际浏览器截图" loading="lazy"><figcaption>实际浏览器运行截图 · 2026-12-11。</figcaption></figure><details><summary>展开完整实验源码 · dashboard.py</summary><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/dashboard.py">在 GitHub 查看此文件</a></p><pre><code>&quot;&quot;&quot;离线生成教学数据与统计结果，静态网页读取同一份数据进行筛选。&quot;&quot;&quot;
+import random
+from .common import DATA, COLORS, plt, save_fig, save_json, save_csv
+
+
+def sales_data():
+    rng=random.Random(2026)
+    products=[(&#x27;笔记本&#x27;,&#x27;文具&#x27;,8.5,5),(&#x27;签字笔&#x27;,&#x27;文具&#x27;,2,1),(&#x27;矿泉水&#x27;,&#x27;饮品&#x27;,2,1.1),(&#x27;果汁&#x27;,&#x27;饮品&#x27;,5,3),(&#x27;面包&#x27;,&#x27;食品&#x27;,6,4),(&#x27;饼干&#x27;,&#x27;食品&#x27;,7.5,4.5)]
+    rows=[]
+    for i in range(180):
+        name,category,price,cost=rng.choice(products);quantity=rng.randint(1,8)
+        rows.append({&#x27;id&#x27;:f&#x27;S{i+1:04}&#x27;,&#x27;date&#x27;:f&#x27;2026-11-{rng.randint(1,30):02}&#x27;,&#x27;store&#x27;:rng.choice([&#x27;东区店&#x27;,&#x27;西区店&#x27;]),
+                     &#x27;product&#x27;:name,&#x27;category&#x27;:category,&#x27;quantity&#x27;:quantity,&#x27;price&#x27;:price,&#x27;cost&#x27;:cost,&#x27;revenue&#x27;:round(quantity*price,2),&#x27;profit&#x27;:round(quantity*(price-cost),2)})
+    return rows
+
+
+def summarize(rows):
+    revenue=round(sum(r[&#x27;revenue&#x27;] for r in rows),2);profit=round(sum(r[&#x27;profit&#x27;] for r in rows),2)
+    return {&#x27;orders&#x27;:len(rows),&#x27;units&#x27;:sum(r[&#x27;quantity&#x27;] for r in rows),&#x27;revenue&#x27;:revenue,&#x27;profit&#x27;:profit,&#x27;margin&#x27;:profit/revenue if revenue else 0}
+
+
+def run():
+    rows=sales_data();summary=summarize(rows)
+    save_csv(&#x27;sales-data&#x27;,rows);save_json(&#x27;sales-data&#x27;,rows);save_json(&#x27;dashboard&#x27;,summary)
+    from collections import defaultdict
+    daily=defaultdict(float);cats=defaultdict(float);stores=defaultdict(float)
+    for r in rows:daily[r[&#x27;date&#x27;]]+=r[&#x27;revenue&#x27;];cats[r[&#x27;category&#x27;]]+=r[&#x27;revenue&#x27;];stores[r[&#x27;store&#x27;]]+=r[&#x27;revenue&#x27;]
+    fig,axs=plt.subplots(1,3,figsize=(15,5),gridspec_kw={&#x27;width_ratios&#x27;:[2,1,1]})
+    dates=sorted(daily);axs[0].plot(range(1,31),[daily[d] for d in dates],c=COLORS[0]);axs[0].fill_between(range(1,31),[daily[d] for d in dates],alpha=.1,color=COLORS[0]);axs[0].set_title(&#x27;11 月每日销售额&#x27;);axs[0].set_xlabel(&#x27;日&#x27;);axs[0].set_ylabel(&#x27;元&#x27;)
+    axs[1].bar(list(cats),list(cats.values()),color=COLORS[:3]);axs[1].set_title(&#x27;品类销售额&#x27;)
+    axs[2].pie(list(stores.values()),labels=list(stores),autopct=&#x27;%1.1f%%&#x27;,colors=COLORS[:2],wedgeprops={&#x27;width&#x27;:.4});axs[2].set_title(&#x27;门店贡献&#x27;)
+    fig.suptitle(f&#x27;校园便利店 · 模拟数据   |   {summary[&quot;orders&quot;]} 笔订单   ¥{summary[&quot;revenue&quot;]:,.2f}&#x27;,fontsize=18);fig.tight_layout();save_fig(fig,&#x27;dashboard&#x27;)
+    # 补充第一位同学博客中的学生成绩主题，独立记录统计口径。
+    rng=random.Random(42);students=[{&#x27;id&#x27;:f&#x27;P{i+1:03}&#x27;,&#x27;class&#x27;:&#x27;一班&#x27; if i&lt;12 else &#x27;二班&#x27;,&#x27;math&#x27;:rng.randint(45,100),&#x27;python&#x27;:rng.randint(50,100),&#x27;english&#x27;:rng.randint(50,100)} for i in range(24)]
+    averages={subject:sum(s[subject] for s in students)/len(students) for subject in [&#x27;math&#x27;,&#x27;python&#x27;,&#x27;english&#x27;]}
+    fig,ax=plt.subplots(figsize=(9,4));ax.bar([&#x27;数学&#x27;,&#x27;Python&#x27;,&#x27;英语&#x27;],averages.values(),color=COLORS[:3]);ax.set_ylim(0,100);ax.set_ylabel(&#x27;平均分&#x27;);ax.set_title(&#x27;学生成绩概览 · 24 条模拟有效记录&#x27;)
+    for i,value in enumerate(averages.values()):ax.text(i,value+1,f&#x27;{value:.2f}&#x27;,ha=&#x27;center&#x27;)
+    save_fig(fig,&#x27;student-dashboard&#x27;);save_csv(&#x27;student-data&#x27;,students);save_json(&#x27;student-dashboard&#x27;,{&#x27;count&#x27;:len(students),&#x27;averages&#x27;:averages})
+    return summary
+</code></pre></details></div><div class="source">任务参考：<a href="https://blog.csdn.net/2601_95851790/article/details/170658989">Ice_. 的对应实验文章</a>；<a href="https://blog.csdn.net/2501_92105427?spm=1000.2115.3001.5343">Lya112233 的实验目录</a>。根据可访问内容整理知识点，源码、数据与文章在本项目独立实现；原题缺失处已在文中说明。<a href="../about.html">查看参考范围</a>。</div><div class="prevnext"><a href="08-trajectory.html">上一篇实验</a><a href="10-excel.html">下一篇实验</a></div></article><aside class="toc"><strong>本篇内容</strong><div class="toc">
+<ul>
+<li><a href="#_1">做一张指标与明细一致的数据看板</a><ul>
+<li><a href="#_2">先确定统计口径</a></li>
+<li><a href="#python">从 Python 结果到网页交互</a></li>
+<li><a href="#_3">空结果也需要定义</a></li>
+<li><a href="#_4">补充：学生成绩主题</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<a href="#output">本次运行展示</a><a href="../downloads/python-lab-source.zip">下载完整项目</a></aside></div></main><footer class="footer"><span>© 2026 洪耀东 · Yaodong’s Python Lab</span><span>静态阅读 · 本地资源 · GitHub Pages</span><a href="../about.html">参考与复现说明</a></footer></div></body></html>

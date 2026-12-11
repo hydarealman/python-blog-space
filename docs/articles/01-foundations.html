@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>从八个小程序开始理解 Python · Yaodong’s Python Lab</title><meta name="description" content="输入输出、循环累加、组合枚举与可复现的随机数。"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"><script src="../assets/app.js" defer></script></head><body><a class="skip" href="#main">跳到正文</a><aside class="rail"><a class="brand" href="../index.html"><span class="brandmark">y.</span><span><strong>Python Lab</strong><small>YAODONG’S NOTEBOOK</small></span></a><div class="navlabel">EXPLORE THE LAB</div><nav aria-label="主导航"><a href="../index.html" class="active" aria-current="page"><span class="navicon" aria-hidden="true">▤</span>实验手记</a><a href="../gallery.html" class=""><span class="navicon" aria-hidden="true">◇</span>图形画廊</a><a href="../dashboard.html" class=""><span class="navicon" aria-hidden="true">▥</span>数据看板</a><a href="../results.html" class=""><span class="navicon" aria-hidden="true">⌘</span>运行与交付</a><a href="../about.html" class=""><span class="navicon" aria-hidden="true">◎</span>关于与参考</a></nav><div class="railfooter"><strong>洪耀东 / Yaodong</strong><br>写下过程，也留下结果。<br>Python 程序设计 · 2026<a href="https://hydarealman.github.io/yaodong-journal/">个人技术博客</a><a href="https://github.com/hydarealman/python-blog-space">GitHub 源码仓库</a></div></aside><div class="shell"><header class="topbar"><span>学习手记<span class="slash">/</span><b>Python 程序设计</b></span><span class="author"><span class="avatar">YH</span>洪耀东</span></header><main id="main"><div class="readlayout"><article><header class="articlehead"><div class="eyebrow">LAB 01 / 基础编程</div><h1>从八个小程序开始理解 Python</h1><div class="articlemeta">洪耀东 · 2026-12-11 整理 · Python 3.13.0 本机运行<br>入口：<code>python run.py basics</code></div></header><div class="prose"><h1 id="python">从八个小程序开始理解 Python</h1>
+<p>最基础的练习也需要明确输入、计算和输出。我把输入输出、数值公式、循环、组合枚举、随机数和绘图拆开实现，让每一个结果都可以单独核对。</p>
+<h2 id="_1">实验任务</h2>
+<p>参考博客的“第一次代码作业”介绍了八个独立程序，但具体题面无法完整读取。本实验保留能确认的知识点，并自行补全为八题：购物小票、温度换算、BMI、阶乘求和、不重复三位数、固定种子随机数、示例密码和旋转方形。这里的数值与题目组合是本项目的实现约定。</p>
+<h2 id="_2">阶乘如何避免重复计算</h2>
+<p>求 <code>1! + 2! + … + 10!</code> 时，后一项等于前一项乘以当前整数。用 <code>term</code> 保存当前阶乘，用 <code>total</code> 累计求和，每一轮只需要一次乘法和一次加法。</p>
+<pre><code class="language-python">term, total = 1, 0
+for k in range(1, n + 1):
+    term *= k
+    total += term
+</code></pre>
+<p>当 n=10 时，结果是 <strong>4,037,913</strong>。当 n=0 时循环不执行，结果是 0；负数和非整数输入会被拒绝。</p>
+<h2 id="_3">枚举与随机数</h2>
+<p>从 1、2、3、4 中选三个不同数字，排列数是 <code>4×3×2=24</code>。代码用 <code>itertools.permutations</code> 表达“不重复”的约束，再把三个数位合成为整数。</p>
+<p>随机练习固定种子为 2026，使运行记录可以复现。示例密码用于说明字符选择；若实际生成账户密码，应使用标准库 <code>secrets</code>。身高 1.75 米、体重 68 千克时，BMI 的计算值约为 22.204082，仅作为公式练习。</p>
+<h2 id="_4">运行与结果</h2>
+<pre><code class="language-text">python run.py basics
+python run.py turtle --mode squares
+</code></pre>
+<p>数值结果保存在 <code>outputs/basics.json</code>；第八题的 18 个方形每次旋转 20°，总转角为一周，见绘图实验中的旋转方形图。</p>
+<h2 id="_5">实验体会</h2>
+<p>把计算写成函数后，验证结果不需要模拟键盘输入。随机种子解决的是复现问题，参数校验解决的是输入边界问题，这两者都应该在输出之前确定。</p><h2 id="output">本次运行展示</h2><figure><img src="../assets/images/turtle-gallery.png" alt="从八个小程序开始理解 Python的 Python 运行结果图" width="1400" loading="lazy"><figcaption>本项目实际运行生成的图像 · 对应完整结果可在运行与交付页下载。</figcaption></figure><pre>{
+  &quot;receipt&quot;: &quot;校园文具店\n笔记本 2 × 8.50 = 17.00\n签字笔 3 × 2.00 = 6.00\n合计：23.00 元&quot;,
+  &quot;temperature&quot;: {
+    &quot;celsius&quot;: 25,
+    &quot;fahrenheit&quot;: 77.0
+  },
+  &quot;bmi&quot;: 22.204082,
+  &quot;factorial_sum_10&quot;: 4037913,
+  &quot;three_digit_numbers&quot;: [
+    123,
+    124,
+    132,
+    134,
+    142,
+    143,
+    213,
+    214,
+    231,
+    234,
+    241,
+    243,
+    312,
+    314,
+    321,
+    324,
+    341,
+    342,
+    412,
+    413,
+    421,
+    423,
+    431,
+    432
+  ],
+  &quot;seeded_numbers&quot;: [
+    16,
+    41,
+    65,
+    66,
+    83,
+    14,
+    29,
+    77,
+    80,
+    72
+  ],
+  &quot;demo_password&quot;: &quot;AYKJ1UXXFWXL&quot;,
+  &quot;geometry&quot;: &quot;第八题：18 个方形依次旋转 20°，由 geometry 实验生成。&quot;,
+  &quot;note&quot;: &quot;随机密码仅演示 random；真实密码应使用 secrets。八题的具体数值为自行补全。&quot;
+}</pre><details><summary>展开完整实验源码 · basics.py</summary><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/basics.py">在 GitHub 查看此文件</a></p><pre><code>&quot;&quot;&quot;基础题的纯函数实现，包含明确的边界校验。&quot;&quot;&quot;
+import itertools
+import math
+import random
+import string
+from .common import save_json
+
+
+def factorial_sum(n):
+    if not isinstance(n, int) or isinstance(n, bool) or n &lt; 0:
+        raise ValueError(&#x27;n 必须是非负整数&#x27;)
+    term, total = 1, 0
+    for k in range(1, n + 1):
+        term *= k
+        total += term
+    return total
+
+
+def bmi(height, weight):
+    if not all(math.isfinite(x) and x &gt; 0 for x in (height, weight)):
+        raise ValueError(&#x27;身高和体重必须是有限正数&#x27;)
+    return weight / height ** 2
+
+
+def combinations():
+    return [100*a + 10*b + c for a, b, c in itertools.permutations([1, 2, 3, 4], 3)]
+
+
+def run():
+    rng = random.Random(2026)
+    result = {
+        &#x27;receipt&#x27;: &#x27;校园文具店\n笔记本 2 × 8.50 = 17.00\n签字笔 3 × 2.00 = 6.00\n合计：23.00 元&#x27;,
+        &#x27;temperature&#x27;: {&#x27;celsius&#x27;: 25, &#x27;fahrenheit&#x27;: 25 * 1.8 + 32},
+        &#x27;bmi&#x27;: round(bmi(1.75, 68), 6),
+        &#x27;factorial_sum_10&#x27;: factorial_sum(10),
+        &#x27;three_digit_numbers&#x27;: combinations(),
+        &#x27;seeded_numbers&#x27;: [rng.randint(1, 100) for _ in range(10)],
+        &#x27;demo_password&#x27;: &#x27;&#x27;.join(rng.choice(string.ascii_letters + string.digits) for _ in range(12)),
+        &#x27;geometry&#x27;: &#x27;第八题：18 个方形依次旋转 20°，由 geometry 实验生成。&#x27;,
+        &#x27;note&#x27;: &#x27;随机密码仅演示 random；真实密码应使用 secrets。八题的具体数值为自行补全。&#x27;,
+    }
+    save_json(&#x27;basics&#x27;, result)
+    return result
+</code></pre></details></div><div class="source">任务参考：<a href="https://blog.csdn.net/2601_95851790/article/details/170565967">Ice_. 的对应实验文章</a>；<a href="https://blog.csdn.net/2501_92105427?spm=1000.2115.3001.5343">Lya112233 的实验目录</a>。根据可访问内容整理知识点，源码、数据与文章在本项目独立实现；原题缺失处已在文中说明。<a href="../about.html">查看参考范围</a>。</div><div class="prevnext"><a href="../index.html#notebook">实验目录</a><a href="02-turtle.html">下一篇实验</a></div></article><aside class="toc"><strong>本篇内容</strong><div class="toc">
+<ul>
+<li><a href="#python">从八个小程序开始理解 Python</a><ul>
+<li><a href="#_1">实验任务</a></li>
+<li><a href="#_2">阶乘如何避免重复计算</a></li>
+<li><a href="#_3">枚举与随机数</a></li>
+<li><a href="#_4">运行与结果</a></li>
+<li><a href="#_5">实验体会</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<a href="#output">本次运行展示</a><a href="../downloads/python-lab-source.zip">下载完整项目</a></aside></div></main><footer class="footer"><span>© 2026 洪耀东 · Yaodong’s Python Lab</span><span>静态阅读 · 本地资源 · GitHub Pages</span><a href="../about.html">参考与复现说明</a></footer></div></body></html>
