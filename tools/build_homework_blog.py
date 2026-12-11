@@ -1,6 +1,7 @@
 """生成作业博客；两个实验2各有独立文章、入口和下载包。"""
 from pathlib import Path
 import ast
+import hashlib
 import html
 import json
 import shutil
@@ -21,6 +22,11 @@ OUTPUTS={1:['basics.json','monte-carlo.json','monte-carlo.png','excel-report.jso
 
 def post_id(number):return PROJECTS[number].get('article_id',f'assignment-{number:02}')
 def label(number):return PROJECTS[number].get('label',f'作业{number}')
+
+
+def asset_version(path):
+    """文件内容变化时更新 URL，避免浏览器继续使用旧截图或下载包。"""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
 def write(path,content):
@@ -57,9 +63,10 @@ def article(number):
     for img in soup.select('img'):
         old=img['src'];assert old.startswith('../screenshots/assignments/')
         file=ROOT/old.removeprefix('../');assert file.is_file(),f'缺少运行截图: {file}'
-        img['src']='../assets/runs/'+file.name;img['loading']='lazy';img['width']='1280';img['height']='720'
+        img['src']='../assets/runs/'+file.name+'?v='+asset_version(file);img['loading']='lazy';img['width']='1280';img['height']='720'
     files=''.join(f'<a href="../downloads/{name}">{name}</a>' for name in OUTPUTS[number])
-    body=f'<div class="breadcrumb"><a href="../index.html">全部作业</a> / {label(number)}</div><article class="post"><h1>{label(number)}：{p["title"]}</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="{REPO}/tree/main/assignments/{p["slug"]}">本作业GitHub源码</a><a href="../downloads/{post_id(number)}.zip" download>下载本作业项目</a></div>'
+    package_version=asset_version(DIST/'downloads'/(post_id(number)+'.zip'))
+    body=f'<div class="breadcrumb"><a href="../index.html">全部作业</a> / {label(number)}</div><article class="post"><h1>{label(number)}：{p["title"]}</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="{REPO}/tree/main/assignments/{p["slug"]}">本作业GitHub源码</a><a href="../downloads/{post_id(number)}.zip?v={package_version}" download>下载本作业项目</a></div>'
     body+=str(soup)+f'<h2>结果文件</h2><p class="filelinks">{files}</p>'+source_sections(number)
     body+='<div class="post-nav">'
     ordered=list(PROJECTS);position=ordered.index(number)
@@ -103,7 +110,8 @@ def main():
         write('articles/'+post_id(number)+'.html',shell(label(number)+'：'+PROJECTS[number]['title'],article(number),'../'))
     rows='';firstshots={1:'report-overview.jpg',2:'sales-dashboard.jpg',8:'koch-window.jpg',3:'grid-and-star.jpg',4:'container-slices.jpg',5:'text-wordcloud.jpg',6:'document-summary.jpg',7:'crawler-results.jpg'}
     for number,p in PROJECTS.items():
-        rows+=f'<article class="post-preview"><a class="preview-title" href="articles/{post_id(number)}.html"><h2>{label(number)}：{p["title"]}</h2></a><div class="preview-body"><a href="articles/{post_id(number)}.html" tabindex="-1" aria-hidden="true"><img src="assets/runs/{firstshots[number]}" alt="{label(number)}的程序实际运行截图" width="200" height="113"></a><div><p>{DESCRIPTIONS[number]}</p><p class="preview-meta">2026-12-11 · 洪耀东</p><a class="read" href="articles/{post_id(number)}.html">阅读全文</a><a class="git" href="{REPO}/tree/main/assignments/{p["slug"]}">项目源码</a></div></div></article>'
+        version=asset_version(DIST/'assets/runs'/firstshots[number])
+        rows+=f'<article class="post-preview"><a class="preview-title" href="articles/{post_id(number)}.html"><h2>{label(number)}：{p["title"]}</h2></a><div class="preview-body"><a href="articles/{post_id(number)}.html" tabindex="-1" aria-hidden="true"><img src="assets/runs/{firstshots[number]}?v={version}" alt="{label(number)}的程序实际运行截图" width="200" height="113"></a><div><p>{DESCRIPTIONS[number]}</p><p class="preview-meta">2026-12-11 · 洪耀东</p><a class="read" href="articles/{post_id(number)}.html">阅读全文</a><a class="git" href="{REPO}/tree/main/assignments/{p["slug"]}">项目源码</a></div></div></article>'
     write('index.html',shell('作业1至作业7',f'<h1 class="list-title">Python 课程作业</h1>{rows}'))
     write('404.html',shell('页面未找到','<article class="post"><h1>页面未找到</h1><p><a href="'+BASE+'">返回作业文章列表</a></p></article>',BASE))
     write('.nojekyll','');urls=[BASE]+[BASE+'articles/'+post_id(i)+'.html' for i in PROJECTS]

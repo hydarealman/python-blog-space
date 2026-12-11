@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业5：中文分词、词频统计与词云 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业5</div><article class="post"><h1>作业5：中文分词、词频统计与词云</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/05-wordcloud">本作业GitHub源码</a><a href="../downloads/assignment-05.zip" download>下载本作业项目</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业5：中文分词、词频统计与词云 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业5</div><article class="post"><h1>作业5：中文分词、词频统计与词云</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/05-wordcloud">本作业GitHub源码</a><a href="../downloads/assignment-05.zip?v=fcdae271b0d7" download>下载本作业项目</a></div>
 <p>用设备预约、借还和维护三份文档做中文词频统计，再生成矩形和椭圆两种词云。这里先检查词频表，再看图片，避免词语拆分不对却没有发现。</p>
 <h2 id="_1">分词前的处理</h2>
 <p>正文按UTF-8读取，把汉字以外的连续字符替换为空格。标点两侧的文字因此仍有间隔，不会直接连成新的词。</p>
@@ -9,9 +9,9 @@ counts = Counter(w for w in words if len(w) &gt; 1 and w not in stop)
 </code></pre>
 <p>同频词按词语顺序排列。中文图像使用微软雅黑字体，找不到字体时需要先修正路径。</p>
 <h2 id="_2">词频和词云</h2>
-<p><img alt="词频统计" height="720" loading="lazy" src="../assets/runs/text-wordcloud.jpg" width="1280"/></p>
+<p><img alt="词频统计" height="720" loading="lazy" src="../assets/runs/text-wordcloud.jpg?v=dd59a76c64d1" width="1280"/></p>
 <p>这批输入过滤后有135次有效词语、67个不同词语。“记录”和“设备预约”各出现8次。完整数据写入CSV，条形图显示前10项，词云使用全部词频。</p>
-<p><img alt="两种词云和词频表" height="720" loading="lazy" src="../assets/runs/text-wordcloud-details.jpg" width="1280"/></p>
+<p><img alt="两种词云和词频表" height="720" loading="lazy" src="../assets/runs/text-wordcloud-details.jpg?v=b49c7be6a704" width="1280"/></p>
 <p>矩形和椭圆词云使用相同计数。椭圆内部的掩膜值为0，外部为255；种子固定为2026，用来重复比较图形排布。字号能表示相对高低，具体次数仍需查看CSV。</p>
 <h2 id="_3">检查自定义词典</h2>
 <p>对“发现预约冲突时，设备预约系统应提示可选时段。”进行两次分词。默认词典会拆开“预约冲突”和“设备预约”，加载自定义词典后，这两个词按整体保留。</p>

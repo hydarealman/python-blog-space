@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2：数据看板的设计与实现 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 实验2</div><article class="post"><h1>实验2：数据看板的设计与实现</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/02-dashboard">本作业GitHub源码</a><a href="../downloads/assignment-02.zip" download>下载本作业项目</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2：数据看板的设计与实现 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 实验2</div><article class="post"><h1>实验2：数据看板的设计与实现</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/02-dashboard">本作业GitHub源码</a><a href="../downloads/assignment-02.zip?v=81fc2730ea1f" download>下载本作业项目</a></div>
 <p>用校园便利店的样例订单做销售统计。页面按门店、品类和日期筛选，同时显示销售额、订单数、商品件数、毛利和毛利率。</p>
 <h2 id="_1">数据和计算方法</h2>
 <p>样例共180笔订单，覆盖2026年11月、两家门店和三个品类。每笔记录包含商品、数量、单价和成本，销售额为数量乘单价，毛利为数量乘单价与成本之差。</p>
@@ -10,16 +10,16 @@ daily = df.groupby('date', as_index=False)['revenue'].sum()
 </code></pre>
 <p>毛利率按总毛利除以总销售额计算。不同订单金额不同，直接平均各订单毛利率会改变统计口径。图表、明细和导出的CSV都使用同一个筛选后的DataFrame。</p>
 <h2 id="_2">销售统计页面</h2>
-<p><img alt="销售统计" height="720" loading="lazy" src="../assets/runs/sales-dashboard.jpg" width="1280"/></p>
+<p><img alt="销售统计" height="720" loading="lazy" src="../assets/runs/sales-dashboard.jpg?v=1a7fd148bee5" width="1280"/></p>
 <p>全部记录对应860件商品，销售额4,312.50元，毛利1,713.70元，毛利率39.74%。</p>
 <p>折线图看每天的变化，条形图比较品类，环形图比较门店贡献，分组柱状图查看门店内的品类差异。</p>
-<p><img alt="销售图表" height="720" loading="lazy" src="../assets/runs/sales-charts.jpg" width="1280"/></p>
+<p><img alt="销售图表" height="720" loading="lazy" src="../assets/runs/sales-charts.jpg?v=8fa6b7beff5f" width="1280"/></p>
 <p>把门店设为“东区店”、品类设为“食品”，剩下26笔订单，金额807.00元。修改筛选后，页面重新计算数值，CSV也只导出这26笔。</p>
-<p><img alt="东区店食品销售" height="720" loading="lazy" src="../assets/runs/sales-filtered.jpg" width="1280"/></p>
+<p><img alt="东区店食品销售" height="720" loading="lazy" src="../assets/runs/sales-filtered.jpg?v=f62b2b6f5676" width="1280"/></p>
 <p>没有订单的筛选结果显示为零，程序在计算毛利率前判断销售额，避免除零。</p>
 <h2 id="_3">学生成绩统计</h2>
 <p>另一组数据记录24名学生的数学、Python和英语成绩，分为两个班级。切换到学生成绩后，可以按班级查看人数、Python平均分、及格率和各科均分。</p>
-<p><img alt="学生成绩统计" height="720" loading="lazy" src="../assets/runs/student-scores.jpg" width="1280"/></p>
+<p><img alt="学生成绩统计" height="720" loading="lazy" src="../assets/runs/student-scores.jpg?v=f82c76df494d" width="1280"/></p>
 <p>学生及格率按达到60分的人数除以学生数计算；单科均分使用该科全部成绩。这部分与销售统计分别使用自己的数据，避免把人数、订单数或金额混在一起。</p>
 <h2 id="_4">运行</h2>
 <pre><code class="language-powershell">python assignments/02-dashboard/main.py

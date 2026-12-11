@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业1：Python 基础练习与 Excel 自动报表 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业1</div><article class="post"><h1>作业1：Python 基础练习与 Excel 自动报表</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/01-basics-excel">本作业GitHub源码</a><a href="../downloads/assignment-01.zip" download>下载本作业项目</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业1：Python 基础练习与 Excel 自动报表 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业1</div><article class="post"><h1>作业1：Python 基础练习与 Excel 自动报表</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/01-basics-excel">本作业GitHub源码</a><a href="../downloads/assignment-01.zip?v=1b6ee3f0da2d" download>下载本作业项目</a></div>
 <p>这次把销售记录整理成一份月度报表。输入中有重复订单、同号订单冲突和几种错误数据，程序需要把它们分开处理，不能直接把所有行相加。</p>
 <h2 id="_1">读取和整理销售记录</h2>
 <p><code>data/sales-input.xlsx</code> 有16条记录，字段是订单号、日期、销售员、产品、数量、单价和地区。程序按表头查找列，因此调整列的顺序后仍能读取。</p>
@@ -10,7 +10,7 @@ total = sum((row[4] * row[5] for row in selected), Decimal(0))
 <p>报表分为“有效明细”“月度统计”“异常说明”三个工作表。有效明细保留所有月份的数据，月度统计只汇总所选月份。</p>
 <h2 id="_2">查看报表</h2>
 <p>程序打开后显示样例数据，也可以选择另一个Excel文件，选好月份后点击“生成报表”。</p>
-<p><img alt="销售报表程序" height="720" loading="lazy" src="../assets/runs/report-overview.jpg" width="1280"/></p>
+<p><img alt="销售报表程序" height="720" loading="lazy" src="../assets/runs/report-overview.jpg?v=a9894024fbc1" width="1280"/></p>
 <p>本次16条输入分为8条有效记录和8条异常记录，有效记录中有一条属于12月。11月共7笔订单，金额289.00元。</p>
 <table>
 <thead>
@@ -42,14 +42,14 @@ total = sum((row[4] * row[5] for row in selected), Decimal(0))
 </tr>
 </tbody>
 </table>
-<p><img alt="异常行与处理原因" height="720" loading="lazy" src="../assets/runs/report-issues.jpg" width="1280"/></p>
+<p><img alt="异常行与处理原因" height="720" loading="lazy" src="../assets/runs/report-issues.jpg?v=853e01f1e815" width="1280"/></p>
 <p>异常表中的行号对应输入工作簿，方便逐行查回。先检查 <code>16=8+8</code>，再单独核对11月金额，能发现遗漏记录和月份筛选错误。</p>
 <h2 id="_3">基础计算和随机投点</h2>
 <p>基础练习包括小票输出、温度换算、BMI、阶乘求和、不重复三位数、随机序列、随机字符串及旋转方形。旋转方形的轨迹实现放在 <code>geometry.py</code> 中。</p>
 <p>阶乘求和保留上一项的阶乘，再乘当前整数。<code>1!+…+10!</code> 得到4,037,913；从1、2、3、4中选三个不同数字可以组成24个三位数；身高1.75米、体重68千克时，BMI约为22.204082。</p>
-<p><img alt="基础计算结果" height="720" loading="lazy" src="../assets/runs/basic-calculations.jpg" width="1280"/></p>
+<p><img alt="基础计算结果" height="720" loading="lazy" src="../assets/runs/basic-calculations.jpg?v=46729961c740" width="1280"/></p>
 <p>圆周率练习在单位正方形内投点，用 <code>x*x+y*y&lt;=1</code> 判断圆内点，以 <code>4*inside/total</code> 估计π。种子固定为2026，20,000个点中有15,790个在圆内，估计值为3.158，绝对误差约0.016407。<code>math.pi</code> 只用于比较误差。</p>
-<p><img alt="随机投点和估计值对比" height="720" loading="lazy" src="../assets/runs/random-points.jpg" width="1280"/></p>
+<p><img alt="随机投点和估计值对比" height="720" loading="lazy" src="../assets/runs/random-points.jpg?v=073c38c9805b" width="1280"/></p>
 <p>扩大样本通常能减小随机波动，但某一次计算的误差不一定每次都下降。固定种子用于重复核对同一组结果。</p>
 <h2 id="_4">运行</h2>
 <pre><code class="language-powershell">python assignments/01-basics-excel/main.py

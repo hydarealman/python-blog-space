@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2：利用 Turtle 绘制科赫雪花 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 实验2</div><article class="post"><h1>实验2：利用 Turtle 绘制科赫雪花</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/02-turtle">本作业GitHub源码</a><a href="../downloads/assignment-02-turtle.zip" download>下载本作业项目</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2：利用 Turtle 绘制科赫雪花 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 实验2</div><article class="post"><h1>实验2：利用 Turtle 绘制科赫雪花</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/02-turtle">本作业GitHub源码</a><a href="../downloads/assignment-02-turtle.zip?v=2f601dc1428d" download>下载本作业项目</a></div>
 <p>科赫雪花从一个等边三角形开始，每一轮都用四条较短的线段替换原来的一条边。这个实验把替换规则写成递归函数，再比较不同阶数的图形。</p>
 <h2 id="_1">递归函数</h2>
 <p>0阶直接画线。其余情况把长度缩小到三分之一，画四段，转角依次为60°、−120°、60°和0°：</p>
@@ -12,9 +12,9 @@
 </code></pre>
 <p>三条完整曲线顺时针连接，每条结束后右转120°。局部凸起朝三角形外侧。程序记录画笔轨迹，既可以交给Turtle窗口回放，也可以导出图片。</p>
 <h2 id="_2">改变阶数</h2>
-<p><img alt="科赫雪花程序" height="720" loading="lazy" src="../assets/runs/koch-window.jpg" width="1280"/></p>
+<p><img alt="科赫雪花程序" height="720" loading="lazy" src="../assets/runs/koch-window.jpg?v=72d9d3836bd1" width="1280"/></p>
 <p>选择3阶时，雪花有192条线段。程序也生成0～4阶的对照结果，线段数依次为3、12、48、192、768。</p>
-<p><img alt="递归生成的雪花与三角形" height="720" loading="lazy" src="../assets/runs/koch-details.jpg" width="1280"/></p>
+<p><img alt="递归生成的雪花与三角形" height="720" loading="lazy" src="../assets/runs/koch-details.jpg?v=27a28d8c27a3" width="1280"/></p>
 <p>图右侧是补充练习谢尔宾斯基三角形：取三条边的中点，保留三个角上的子三角形，继续细分。3阶有27个小三角形，保留面积为初始面积的0.421875。</p>
 <h2 id="_3">检查长度和面积</h2>
 <p>初始边长为L，初始面积 <code>A0=sqrt(3)*L*L/4</code>。n阶科赫雪花的线段数、周长和面积分别为：</p>

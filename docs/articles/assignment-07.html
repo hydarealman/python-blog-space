@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业7：静态网页爬虫与面向对象重构 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业7</div><article class="post"><h1>作业7：静态网页爬虫与面向对象重构</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/07-crawler">本作业GitHub源码</a><a href="../downloads/assignment-07.zip" download>下载本作业项目</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业7：静态网页爬虫与面向对象重构 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业7</div><article class="post"><h1>作业7：静态网页爬虫与面向对象重构</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/07-crawler">本作业GitHub源码</a><a href="../downloads/assignment-07.zip?v=79e0e6454788" download>下载本作业项目</a></div>
 <p>先搭建三页图书列表，再用Requests请求网页、Beautiful Soup提取书名、作者和链接。页面中放入缺作者、重复链接和循环翻页，方便逐项检查爬虫的处理结果。</p>
 <h2 id="_1">页面结构和字段提取</h2>
 <p>每本书位于 <code>article.book</code>，标题链接是 <code>h2 a</code>，作者是 <code>.author</code>。程序逐张卡片读取字段：</p>
@@ -11,9 +11,9 @@
 <h2 id="_2">请求和翻页</h2>
 <p>请求设置User-Agent、10秒超时，连接失败或超时最多额外重试3次，相邻请求开始时间至少间隔2秒。HTTP错误会报告，程序不跟随重定向。</p>
 <p>先读取robots.txt，再进入分页循环。循环保存已访问的页面和已保留的书目链接。没有下一页、再次遇到同一页、跨来源、robots禁止或达到页数上限时停止。第三页指回第一页，正好用于检查循环终止。</p>
-<p><img alt="书目采集结果" height="720" loading="lazy" src="../assets/runs/crawler-results.jpg" width="1280"/></p>
+<p><img alt="书目采集结果" height="720" loading="lazy" src="../assets/runs/crawler-results.jpg?v=9900d1ad6d99" width="1280"/></p>
 <p>这次共请求4次：robots.txt和三张列表页，状态均为200。最后保留6条书目，其中“数据观察”的作者为“未知作者”。</p>
-<p><img alt="请求记录与处理日志" height="720" loading="lazy" src="../assets/runs/crawler-requests.jpg" width="1280"/></p>
+<p><img alt="请求记录与处理日志" height="720" loading="lazy" src="../assets/runs/crawler-requests.jpg?v=47eac0393083" width="1280"/></p>
 <p>第二页的重复“数据观察”被跳过，没有链接的卡片也被跳过。第三页返回第一页时，程序结束并保存文件。</p>
 <h2 id="_3">从函数改成类</h2>
 <p><code>crawl_simple()</code> 保留单页函数版。类版本 <code>BookCrawler</code> 保存Session、超时、间隔和访问状态；<code>fetch()</code>请求页面，<code>parse_page()</code>提取字段，<code>crawl()</code>处理分页和停止条件。</p>

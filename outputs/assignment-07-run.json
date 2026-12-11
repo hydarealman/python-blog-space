@@ -3,9 +3,9 @@
   "project": "07-crawler",
   "title": "静态网页爬虫与面向对象重构",
   "python": "3.13.0",
-  "started_at": "2026-12-11T17:15:28.893448+08:00",
-  "finished_at": "2026-12-11T17:15:35.780749+08:00",
-  "duration_seconds": 6.887,
+  "started_at": "2026-12-11T17:40:04.621626+08:00",
+  "finished_at": "2026-12-11T17:40:11.525329+08:00",
+  "duration_seconds": 6.904,
   "status": "success",
   "source_sha256": {
     "crawler.py": "cef97db7bba2f9f4f675298d18b69f06a7f75d6134411ac4ac10e7c165b8930b"
@@ -52,27 +52,27 @@
       ],
       "requests": [
         {
-          "url": "http://127.0.0.1:51011/robots.txt",
+          "url": "http://127.0.0.1:55844/robots.txt",
           "status": 200,
-          "elapsed": 0.0151,
+          "elapsed": 0.0043,
           "attempt": 1
         },
         {
-          "url": "http://127.0.0.1:51011/index.html",
+          "url": "http://127.0.0.1:55844/index.html",
           "status": 200,
-          "elapsed": 0.0132,
+          "elapsed": 0.0061,
           "attempt": 1
         },
         {
-          "url": "http://127.0.0.1:51011/pages/page2.html",
+          "url": "http://127.0.0.1:55844/pages/page2.html",
           "status": 200,
-          "elapsed": 0.0252,
+          "elapsed": 0.0395,
           "attempt": 1
         },
         {
-          "url": "http://127.0.0.1:51011/pages/page3.html",
+          "url": "http://127.0.0.1:55844/pages/page3.html",
           "status": 200,
-          "elapsed": 0.0197,
+          "elapsed": 0.0161,
           "attempt": 1
         }
       ],

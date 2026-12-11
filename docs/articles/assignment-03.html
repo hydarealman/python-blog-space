@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业3：函数、字符田字格与文件轨迹绘制 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业3</div><article class="post"><h1>作业3：函数、字符田字格与文件轨迹绘制</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/03-functions-grid">本作业GitHub源码</a><a href="../downloads/assignment-03.zip" download>下载本作业项目</a></div>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业3：函数、字符田字格与文件轨迹绘制 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业3</div><article class="post"><h1>作业3：函数、字符田字格与文件轨迹绘制</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/03-functions-grid">本作业GitHub源码</a><a href="../downloads/assignment-03.zip?v=785099852eba" download>下载本作业项目</a></div>
 <p>先写一个函数打印4×4田字格，再把小格数量、内部宽度和高度都做成参数。另一部分从文件读取画笔指令，绘制五角星。</p>
 <h2 id="_1">拼接田字格</h2>
 <p><code>grid(n, width, height)</code> 中，n是横向和纵向的小格数量，width是格内字符宽度，height是格内空白行数。默认 <code>(4,4,2)</code> 得到13行、每行21列。</p>
@@ -6,8 +6,8 @@
 middle = '|' + (' ' * width + '|') * n
 </code></pre>
 <p>每层先放一条水平边界，再放height条内部行，最后补底边。相邻小格共享边界，所以只在最左侧单独放一个加号，后面重复“横线加连接点”。</p>
-<p><img alt="田字格程序" height="720" loading="lazy" src="../assets/runs/grid-and-star.jpg" width="1280"/></p>
-<p><img alt="网格与文件轨迹" height="720" loading="lazy" src="../assets/runs/grid-output.jpg" width="1280"/></p>
+<p><img alt="田字格程序" height="720" loading="lazy" src="../assets/runs/grid-and-star.jpg?v=1ba6f2905221" width="1280"/></p>
+<p><img alt="网格与文件轨迹" height="720" loading="lazy" src="../assets/runs/grid-output.jpg?v=abc13756ca33" width="1280"/></p>
 <h2 id="_2">换一组参数</h2>
 <p>把n、width、height改成3、2、1，输出变为7行、每行10列：</p>
 <pre><code class="language-text">+--+--+--+
@@ -18,7 +18,7 @@ middle = '|' + (' ' * width + '|') * n
 |  |  |  |
 +--+--+--+
 </code></pre>
-<p><img alt="参数修改后的输出" height="720" loading="lazy" src="../assets/runs/grid-parameters.jpg" width="1280"/></p>
+<p><img alt="参数修改后的输出" height="720" loading="lazy" src="../assets/runs/grid-parameters.jpg?v=1a3c23c066ae" width="1280"/></p>
 <p>行数为 <code>n*(height+1)+1</code>，列数为 <code>n*(width+1)+1</code>。输入必须是正整数；n=1仍能画出一个完整小格，n=0会报错。固定格内尺寸时，输出字符数随n的平方增长。</p>
 <h2 id="_3">读轨迹文件</h2>
 <p><code>data/trajectory.txt</code> 每行六列：距离、转向、角度、R、G、B。1表示左转，−1表示右转，颜色分量取0～1。每行先设置颜色，再前进和转向。</p>

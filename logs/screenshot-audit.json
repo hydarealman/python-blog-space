@@ -1,0 +1,520 @@
+{
+  "checked_at": "2026-12-11T09:43:26.205Z",
+  "captures": [
+    {
+      "name": "grid-and-star.jpg",
+      "url": "http://127.0.0.1:8503/",
+      "checked": [
+        "输出 13 行，每行 21 列",
+        "row (selectable) 4 4 2 13 21",
+        "+----+----+----+----+"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [
+          "+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+"
+        ],
+        "images": [
+          {
+            "loaded": true,
+            "width": 849
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "1ba6f2905221e4b0071372b41bed5845ddb64b22ecdc5bee6cf57885310cdafd",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "grid-output.jpg",
+      "url": "http://127.0.0.1:8503/",
+      "checked": [
+        "五角星轨迹",
+        "row (selectable) 3 2 1 7 10"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [
+          "+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+\n|    |    |    |    |\n|    |    |    |    |\n+----+----+----+----+"
+        ],
+        "images": [
+          {
+            "loaded": true,
+            "width": 849
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "abc13756ca33142ae50812a8f12a5bf17fcc3efd3c52b920a19db64897ba3753",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "grid-parameters.jpg",
+      "url": "http://127.0.0.1:8503/",
+      "checked": [
+        "输出 7 行，每行 10 列",
+        "+--+--+--+"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [
+          "+--+--+--+\n|  |  |  |\n+--+--+--+\n|  |  |  |\n+--+--+--+\n|  |  |  |\n+--+--+--+"
+        ],
+        "images": [
+          {
+            "loaded": true,
+            "width": 849
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "1a3c23c066ae30cff23306ceda140cb9fa010e65b18862d4edcb799cfa6f8d24",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "container-slices.jpg",
+      "url": "http://127.0.0.1:8504/",
+      "checked": [
+        "a[1:8:2] [1, 3, 5, 7] [0, 2, 4, 6, 8, 9]",
+        "same_inner",
+        "(1, [2]) tuple false"
+      ],
+      "render": {
+        "canvases": 10,
+        "code": [
+          "原始列表 = [1, 2, 2, 3, 2]\n循环删除后 = [1, 3, 2]\n推导式过滤 = [1, 3]"
+        ],
+        "images": [],
+        "skeletons": 0,
+        "tables": 2
+      },
+      "sha256": "598051a392fcd0f55640a74dd2aaa8d234600af4d556188466918dd9bdebb4a7",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "container-hashes.jpg",
+      "url": "http://127.0.0.1:8504/",
+      "checked": [
+        "(1, [2]) tuple false",
+        "frozenset({1, 2}) frozenset true"
+      ],
+      "render": {
+        "canvases": 10,
+        "code": [
+          "原始列表 = [1, 2, 2, 3, 2]\n循环删除后 = [1, 3, 2]\n推导式过滤 = [1, 3]"
+        ],
+        "images": [],
+        "skeletons": 0,
+        "tables": 2
+      },
+      "sha256": "a310352c83eb76874a5857f6f7ea68b42754e45aa15f6a753adc1f42e834dcec",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "report-overview.jpg",
+      "url": "http://127.0.0.1:8501/",
+      "checked": [
+        "O01 2026-11-05",
+        "¥289.00",
+        "有效明细"
+      ],
+      "render": {
+        "canvases": 10,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 2
+      },
+      "sha256": "a9894024fbc1e1d6d59c4e4efab1a0a8df4d58eea4451bdbd46318bbb1f90292",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "report-issues.jpg",
+      "url": "http://127.0.0.1:8501/",
+      "checked": [
+        "规范化后完全重复",
+        "同订单号内容冲突"
+      ],
+      "render": {
+        "canvases": 10,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 2
+      },
+      "sha256": "853e01f1e815c0f2f00dae262be8962b3fdfc0980abb86cdf9cc8fedf05ae7d5",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "basic-calculations.jpg",
+      "url": "http://127.0.0.1:8501/",
+      "checked": [
+        "4037913",
+        "22.204082",
+        "三位数"
+      ],
+      "render": {
+        "canvases": 0,
+        "code": [
+          "三位数：123, 124, 132, 134, 142, 143, 213, 214, 231, 234, 241, 243, 312, 314, 321, 324, 341, 342, 412, 413, 421, 423, 431, 432\n随机数：[16, 41, 65, 66, 83, 14, 29, 77, 80, 72]"
+        ],
+        "images": [],
+        "skeletons": 0,
+        "tables": 0
+      },
+      "sha256": "46729961c740bbdca2eb0a138e6ed7dc40a52e2f2d284df107d7e3a76940a1aa",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "random-points.jpg",
+      "url": "http://127.0.0.1:8501/",
+      "checked": [
+        "20000 15790 3.158"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [
+          {
+            "loaded": true,
+            "width": 1460
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "073c38c9805b00b4379e856f923502c22d61113169914b159b6a287ff6321041",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "sales-dashboard.jpg",
+      "url": "http://127.0.0.1:8502/",
+      "checked": [
+        "¥4,312.50",
+        "180",
+        "39.74%",
+        "每日销售额"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "1a7fd148bee5c9fd024bfba8640c50c8b6da1af14e891b744e95ad834ff82c90",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "sales-charts.jpg",
+      "url": "http://127.0.0.1:8502/",
+      "checked": [
+        "门店销售额占比",
+        "52.3%",
+        "门店与品类对比"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "8fa6b7beff5f24598c346df4bf681644c0a4df27fbb9fc8972c95e26307bc461",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "sales-filtered.jpg",
+      "url": "http://127.0.0.1:8502/",
+      "checked": [
+        "¥807.00",
+        "26",
+        "食品",
+        "东区店"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "f62b2b6f56760e7e86b7a9b48bb87a641061a2ee14e920093cffb079e1b723bb",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "student-scores.jpg",
+      "url": "http://127.0.0.1:8502/",
+      "checked": [
+        "68.62",
+        "66.7%",
+        "P001 一班 85 57 51"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "f82c76df494dc5b2bfa3e445510313b5039ef590a4fb9f0fe8363bc2fb0014e3",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "koch-window.jpg",
+      "url": "http://127.0.0.1:8508/",
+      "checked": [
+        "192",
+        "27",
+        "0.4219",
+        "order koch_segments"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [
+          {
+            "loaded": true,
+            "width": 1460
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "72d9d3836bd14c106beefc9c56d584ac136b621ebb7e25862a7223d35cea0694",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "koch-details.jpg",
+      "url": "http://127.0.0.1:8508/",
+      "checked": [
+        "0.421875",
+        "0.31640625",
+        "koch_perimeter"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [
+          {
+            "loaded": true,
+            "width": 1460
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "27a28d8c27a3bbd76519aa6df9248838575b6d2fb20fe1f52d9dea51f53198a4",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "text-wordcloud.jpg",
+      "url": "http://127.0.0.1:8505/",
+      "checked": [
+        "135",
+        "67",
+        "记录 8",
+        "设备预约 8"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [
+          {
+            "loaded": true,
+            "width": 1460
+          },
+          {
+            "loaded": true,
+            "width": 1000
+          },
+          {
+            "loaded": true,
+            "width": 700
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "dd59a76c64d14c23d2eb01788a0a44eaa8b120d76c6c27146d8402915ca994f3",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "text-wordcloud-details.jpg",
+      "url": "http://127.0.0.1:8505/",
+      "checked": [
+        "矩形词云",
+        "椭圆掩膜词云",
+        "记录 8",
+        "设备预约 8",
+        "分词比较"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [
+          {
+            "loaded": true,
+            "width": 1460
+          },
+          {
+            "loaded": true,
+            "width": 1000
+          },
+          {
+            "loaded": true,
+            "width": 700
+          }
+        ],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "b49c7be6a7049a097760c7b26e502b12ce1a8236b9cad6410c90d2f94504a398",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "document-summary.jpg",
+      "url": "http://127.0.0.1:8506/",
+      "checked": [
+        "设备借还必须记录资产编号",
+        "处理成功",
+        "loan.md",
+        "maintenance.md"
+      ],
+      "render": {
+        "canvases": 0,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 0
+      },
+      "sha256": "a7866dcb17a6ab2019ebeff10af6f88e632e46c50da75d0d214114ce2bbbcb67",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "document-errors.jpg",
+      "url": "http://127.0.0.1:8506/",
+      "checked": [
+        "bad-encoding.txt",
+        "empty.txt 空文档",
+        "26.3200%",
+        "26.6800%"
+      ],
+      "render": {
+        "canvases": 5,
+        "code": [],
+        "images": [],
+        "skeletons": 0,
+        "tables": 1
+      },
+      "sha256": "dab1ebb03ed327be2f6d91ed3390dfafd251326f8b4aa37543d04cf7af02437c",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "crawler-results.jpg",
+      "url": "http://127.0.0.1:8507/",
+      "checked": [
+        "Python 入门手记 林同学",
+        "数据观察 未知作者",
+        "处理 3 页，保留 6 条书目"
+      ],
+      "render": {
+        "canvases": 10,
+        "code": [
+          "书目缺少标题或链接，跳过\n重复书目：数据观察\n翻页形成循环，已终止\n处理 3 页，保留 6 条书目"
+        ],
+        "images": [],
+        "skeletons": 0,
+        "tables": 2
+      },
+      "sha256": "9900d1ad6d99a541c309874994406851dd48f72df3853259243a848c7fe3c4a3",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "name": "crawler-requests.jpg",
+      "url": "http://127.0.0.1:8507/",
+      "checked": [
+        "robots.txt 200",
+        "page3.html 200",
+        "翻页形成循环，已终止"
+      ],
+      "render": {
+        "canvases": 10,
+        "code": [
+          "书目缺少标题或链接，跳过\n重复书目：数据观察\n翻页形成循环，已终止\n处理 3 页，保留 6 条书目"
+        ],
+        "images": [],
+        "skeletons": 0,
+        "tables": 2
+      },
+      "sha256": "47eac0393083b7af1553333f8cab59e47565326de03ae59561fafc860c3fe2f5",
+      "dimensions": [
+        1280,
+        720
+      ]
+    }
+  ]
+}
