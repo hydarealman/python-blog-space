@@ -129,4 +129,4 @@ def run():
     st.subheader(&#x27;实际抓取并导出的数据&#x27;);st.dataframe(pd.DataFrame(r[&#x27;books&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
     st.subheader(&#x27;HTTP 响应记录（含 robots.txt）&#x27;);st.dataframe(pd.DataFrame(r[&#x27;requests&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
     st.subheader(&#x27;去重、缺失与循环终止日志&#x27;);st.code(&#x27;\n&#x27;.join(r[&#x27;events&#x27;]),language=&#x27;text&#x27;)
-    a,b=st.columns(2);a.download_button(&#x27;下载抓取 CSV&#x27;,(OUT/&#x27;books.csv&#x27;).read_bytes(),file_name=&#x27;books.csv&#x27;);b.download_button(&#x27;下载抓取 JSON&#x27;,(OUT/&#x27;books.json&#x27;).read_bytes(),file_name=&#x27;books.json&#x27;)</code></pre><div class="post-nav"><a href="assignment-06.html">上一篇：作业6</a></div></article></main></body></html>
+    a,b=st.columns(2);a.download_button(&#x27;下载抓取 CSV&#x27;,(OUT/&#x27;books.csv&#x27;).read_bytes(),file_name=&#x27;books.csv&#x27;);b.download_button(&#x27;下载抓取 JSON&#x27;,(OUT/&#x27;books.json&#x27;).read_bytes(),file_name=&#x27;books.json&#x27;)</code></pre><div class="post-nav"><a href="assignment-06.html">上一篇：作业6 · 本地文档审查与摘要 Agent</a></div></article></main></body></html>

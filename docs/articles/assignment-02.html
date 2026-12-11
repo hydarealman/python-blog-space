@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业2：数据看板与 Turtle 递归绘图 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业2</div><article class="post"><h1>作业2：数据看板与 Turtle 递归绘图</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/02-dashboard-fractals">本作业GitHub源码</a><a href="../downloads/assignment-02.zip" download>下载本作业项目</a></div>
-<p>本次完成两部分实验：使用 Streamlit、Pandas 和 Plotly 制作数据看板；使用递归算法生成科赫雪花与谢尔宾斯基三角形，并用数量、长度和面积规律检查图形。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2：数据看板的设计与实现 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 实验2</div><article class="post"><h1>实验2：数据看板的设计与实现</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/02-dashboard">本作业GitHub源码</a><a href="../downloads/assignment-02.zip" download>下载本作业项目</a></div>
+<p>本次实验使用 Streamlit、Pandas 和 Plotly 制作数据看板，完成销售与学生成绩数据的统计、筛选、可视化和结果导出。</p>
 <h2 id="_1">一、数据看板的实验任务</h2>
 <p>看板应有明确的数据来源、统计指标、可视化图表、筛选条件和明细导出。销售主题采用校园便利店样例，学生主题采用成绩样例。两份数据分别统计，筛选后的指标、图表和明细都从同一份 DataFrame 计算。</p>
 <p>销售数据覆盖11月、两家门店和三个品类，共180笔订单。每条记录包含日期、门店、商品、品类、数量、价格、成本、销售额和毛利。学生数据包含24名学生，分为两个班级，记录数学、Python和英语成绩。</p>
@@ -19,29 +19,14 @@ daily = df.groupby('date', as_index=False)['revenue'].sum()
 <p><img alt="选择东区店和食品后的 Python 运算结果" height="720" loading="lazy" src="../assets/runs/02-dashboard-filtered.jpg" width="1280"/></p>
 <p>学生看板可以按班级筛选，展示人数、Python平均分、及格率、单科均分图和原始成绩明细。</p>
 <p><img alt="学生成绩看板的运行界面" height="720" loading="lazy" src="../assets/runs/02-students-run.jpg" width="1280"/></p>
-<h2 id="_3">四、科赫雪花的递归实现</h2>
-<p>将线段三等分，用四条长度为原长度三分之一的线段替换原线段。四段之间的转角依次为60°、−120°、60°和0°。递归到0阶时直接画线。</p>
-<pre><code class="language-python">def koch(pen, length, order):
-    if order == 0:
-        pen.forward(length)
-    else:
-        for angle in (60, -120, 60, 0):
-            koch(pen, length / 3, order - 1)
-            pen.left(angle)
+<h2 id="_3">四、运行方法</h2>
+<pre><code class="language-powershell">python assignments/02-dashboard/main.py
+python -m streamlit run assignments/02-dashboard/main.py -- --ui
 </code></pre>
-<p>三条外边顺时针连接，每条画完右转120°。初始边长为L时，n阶线段数为 <code>3*4**n</code>，周长为 <code>3*L*(4/3)**n</code>。面积为 <code>A0*(8/5-3/5*(4/9)**n)</code>，其中 <code>A0=sqrt(3)*L*L/4</code>。</p>
-<p>程序用同一份画笔轨迹完成图片导出和 Turtle 窗口回放。0～5阶均核对线段数量、总长度和终点闭合误差。</p>
-<h2 id="_4">五、谢尔宾斯基三角形</h2>
-<p>每次计算三条边的中点，保留三个角上的子三角形，递归细分，中间三角形留空。0阶返回初始三角形，n阶保留 <code>3**n</code> 个小三角形，保留面积占初始面积的 <code>(3/4)**n</code>。</p>
-<p><img alt="递归程序实际计算的三阶科赫雪花与谢尔宾斯基三角形" height="720" loading="lazy" src="../assets/runs/02-fractals-detail.jpg" width="1280"/></p>
-<p>三阶时，科赫雪花有192条线段；谢尔宾斯基三角形有27个小三角形，面积比例为0.421875。界面的阶数滑块直接调用递归函数，改变阶数会重新生成图形。</p>
-<h2 id="_5">六、运行方法与实验分析</h2>
-<pre><code class="language-powershell">python assignments/02-dashboard-fractals/main.py
-python -m streamlit run assignments/02-dashboard-fractals/main.py -- --ui
-python run.py turtle --mode koch
-</code></pre>
-<p>数据看板的核心是统一统计口径。所有展示都应当基于筛选后的数据，否则可能出现指标变化、图表不变的情况。递归图形的核心则是正确的终止条件与相似变换：科赫曲线每层产生四个子问题，三角形每层产生三个子问题，计算量都会随阶数快速增加。</p>
-<p>因此程序限制递归阶数，并用公式校验图形。单凭画面看起来接近并不足以证明算法正确；线段数、面积比例和闭合误差提供了可以复核的依据。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:25:51，耗时 0.878 秒。</p><p class="filelinks"><a href="../downloads/dashboard.json">dashboard.json</a><a href="../downloads/sales-data.csv">sales-data.csv</a><a href="../downloads/sales-data.json">sales-data.json</a><a href="../downloads/student-data.csv">student-data.csv</a><a href="../downloads/student-dashboard.png">student-dashboard.png</a><a href="../downloads/fractals.json">fractals.json</a><a href="../downloads/fractals.png">fractals.png</a><a href="../downloads/koch.png">koch.png</a><a href="../downloads/turtle-gallery.png">turtle-gallery.png</a><a href="../downloads/digital-date.png">digital-date.png</a></p><h2 id="source-code">完整源码</h2><h3>dashboard.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/dashboard.py">在GitHub查看 dashboard.py</a></p><pre><code>&quot;&quot;&quot;离线生成教学数据与统计结果，静态网页读取同一份数据进行筛选。&quot;&quot;&quot;
+<p>第一条命令生成销售数据、学生成绩及统计图，第二条启动截图中的 Python 看板。选择门店、品类和日期后，程序会重新筛选 DataFrame，再计算指标和图表。</p>
+<h2 id="_4">五、实验分析与总结</h2>
+<p>数据看板的核心是统一统计口径。各指标、图表、明细和导出文件必须基于同一份筛选结果，否则可能出现指标变化而图表未变化的情况。毛利率应按总毛利除以总销售额计算，不能对每一笔订单的毛利率简单求平均。</p>
+<p>当筛选结果为空时，程序显示空状态，金额与订单数为零，并避免除零。销售与学生成绩使用各自的统计口径，学生及格率按人数计算，销售毛利率按金额计算。通过全量数据核对、交叉筛选和导出文件比较，可以检查从数据到展示的完整过程。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:57:20，耗时 0.221 秒。</p><p class="filelinks"><a href="../downloads/dashboard.json">dashboard.json</a><a href="../downloads/sales-data.csv">sales-data.csv</a><a href="../downloads/sales-data.json">sales-data.json</a><a href="../downloads/student-data.csv">student-data.csv</a><a href="../downloads/student-dashboard.png">student-dashboard.png</a></p><h2 id="source-code">完整源码</h2><h3>dashboard.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/dashboard.py">在GitHub查看 dashboard.py</a></p><pre><code>&quot;&quot;&quot;离线生成教学数据与统计结果，静态网页读取同一份数据进行筛选。&quot;&quot;&quot;
 import random
 from .common import DATA, COLORS, plt, save_fig, save_json, save_csv
 
@@ -80,205 +65,8 @@ def run():
     for i,value in enumerate(averages.values()):ax.text(i,value+1,f&#x27;{value:.2f}&#x27;,ha=&#x27;center&#x27;)
     save_fig(fig,&#x27;student-dashboard&#x27;);save_csv(&#x27;student-data&#x27;,students);save_json(&#x27;student-dashboard&#x27;,{&#x27;count&#x27;:len(students),&#x27;averages&#x27;:averages})
     return summary
-</code></pre><h3>geometry.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/geometry.py">在GitHub查看 geometry.py</a></p><pre><code>&quot;&quot;&quot;同一份画笔轨迹既可用 Matplotlib 导出，也可交给 Turtle 回放。&quot;&quot;&quot;
-import math
-from dataclasses import dataclass, field
-from .common import COLORS, plt, save_fig, save_json, DATA
-
-
-@dataclass
-class Pen:
-    x: float = 0
-    y: float = 0
-    heading: float = 0
-    color: str = COLORS[0]
-    segments: list = field(default_factory=list)
-
-    def forward(self, length):
-        a = math.radians(self.heading)
-        x, y = self.x + length * math.cos(a), self.y + length * math.sin(a)
-        self.segments.append(((self.x, self.y), (x, y), self.color))
-        self.x, self.y = x, y
-
-    def left(self, angle):
-        self.heading += angle
-
-
-def koch(pen, length, order):
-    if order == 0:
-        pen.forward(length)
-    else:
-        for angle in (60, -120, 60, 0):
-            koch(pen, length / 3, order - 1)
-            pen.left(angle)
-
-
-def snowflake(order=3, length=300):
-    if not isinstance(order, int) or isinstance(order, bool) or not 0 &lt;= order &lt;= 6:
-        raise ValueError(&#x27;阶数必须为 0～6 的整数&#x27;)
-    if not math.isfinite(length) or length &lt;= 0:
-        raise ValueError(&#x27;边长必须为有限正数&#x27;)
-    pen = Pen()
-    for _ in range(3):
-        koch(pen, length, order)
-        pen.left(-120)
-    return pen
-
-
-def grid(n=4, width=4, height=2):
-    if any(not isinstance(v, int) or isinstance(v, bool) or v &lt; 1 for v in (n, width, height)):
-        raise ValueError(&#x27;网格数、格内宽高必须为正整数&#x27;)
-    edge = &#x27;+&#x27; + (&#x27;-&#x27; * width + &#x27;+&#x27;) * n
-    middle = &#x27;|&#x27; + (&#x27; &#x27; * width + &#x27;|&#x27;) * n
-    return &#x27;\n&#x27;.join([row for _ in range(n) for row in [edge] + [middle] * height] + [edge])
-
-
-def rotating_squares():
-    pen = Pen()
-    for i in range(18):
-        pen.color = COLORS[i % len(COLORS)]
-        for _ in range(4):
-            pen.forward(100)
-            pen.left(90)
-        pen.left(20)
-    return pen
-
-
-def basics_paths():
-    snake = Pen()
-    for i in range(180):
-        x = i * 2
-        y = 30 * math.sin(i * math.pi / 45)
-        snake.segments.append(((snake.x, snake.y), (x, y), COLORS[0]))
-        snake.x, snake.y = x, y
-    triangle = Pen()
-    for _ in range(3):
-        triangle.forward(180); triangle.left(120)
-    stacked = Pen()
-    for shift in (0, 110):
-        stacked.x, stacked.y = shift, 0
-        for _ in range(3):
-            stacked.forward(180); stacked.left(120)
-    spiral = Pen()
-    for i in range(1, 61):
-        spiral.color = COLORS[i % 5]; spiral.forward(4 * i); spiral.left(90)
-    return [snake, triangle, stacked, spiral]
-
-
-def read_trajectory(path):
-    rows = []
-    for line_no, raw in enumerate(path.read_text(encoding=&#x27;utf-8-sig&#x27;).splitlines(), 1):
-        if not raw.strip() or raw.lstrip().startswith(&#x27;#&#x27;):
-            continue
-        parts = raw.split(&#x27;,&#x27;)
-        if len(parts) != 6:
-            raise ValueError(f&#x27;第 {line_no} 行应为 距离,转向,角度,R,G,B 六列&#x27;)
-        try:
-            distance, turn, angle, r, g, b = map(float, parts)
-        except ValueError:
-            raise ValueError(f&#x27;第 {line_no} 行存在非数值字段&#x27;) from None
-        if not all(math.isfinite(v) for v in (distance, turn, angle, r, g, b)) or distance &lt; 0 or turn not in (1, -1) or not all(0 &lt;= c &lt;= 1 for c in (r, g, b)):
-            raise ValueError(f&#x27;第 {line_no} 行距离、方向或 RGB 越界&#x27;)
-        rows.append((distance, turn, angle, r, g, b))
-    if not rows:
-        raise ValueError(&#x27;轨迹文件没有有效数据&#x27;)
-    pen = Pen()
-    for distance, turn, angle, r, g, b in rows:
-        pen.color = (r, g, b); pen.forward(distance); pen.left(turn * angle)
-    return pen
-
-
-SEGMENTS = {&#x27;a&#x27;:((0,2),(1,2)), &#x27;b&#x27;:((1,2),(1,1)), &#x27;c&#x27;:((1,1),(1,0)),
-            &#x27;d&#x27;:((1,0),(0,0)), &#x27;e&#x27;:((0,0),(0,1)), &#x27;f&#x27;:((0,1),(0,2)), &#x27;g&#x27;:((0,1),(1,1))}
-DIGITS = dict(zip(&#x27;0123456789&#x27;, [&#x27;abcdef&#x27;,&#x27;bc&#x27;,&#x27;abged&#x27;,&#x27;abgcd&#x27;,&#x27;fgbc&#x27;,&#x27;afgcd&#x27;,&#x27;afgecd&#x27;,&#x27;abc&#x27;,&#x27;abcdefg&#x27;,&#x27;abfgcd&#x27;]))
-
-
-def draw_path(ax, pen):
-    from matplotlib.collections import LineCollection
-    ax.add_collection(LineCollection([(a,b) for a,b,c in pen.segments], colors=[c for a,b,c in pen.segments], linewidths=1.4))
-    ax.autoscale(); ax.set_aspect(&#x27;equal&#x27;); ax.axis(&#x27;off&#x27;)
-
-
-def run():
-    fig, axs = plt.subplots(2, 3, figsize=(14, 9))
-    for ax, pen, title in zip(axs.flat, basics_paths() + [rotating_squares(), read_trajectory(DATA/&#x27;trajectory.txt&#x27;)], [&#x27;正弦蟒蛇轨迹（参数曲线）&#x27;,&#x27;等边三角形&#x27;,&#x27;叠放三角形&#x27;,&#x27;方形螺旋&#x27;,&#x27;旋转方形 · 18 × 20°&#x27;,&#x27;数据驱动五角星&#x27;]):
-        draw_path(ax, pen); ax.set_title(title, pad=18)
-    fig.suptitle(&#x27;Python 画笔实验室 / 循环、坐标与轨迹&#x27;, fontsize=20)
-    save_fig(fig, &#x27;turtle-gallery&#x27;)
-    fig, axs = plt.subplots(2, 3, figsize=(13, 8))
-    stats=[]
-    for n, ax in enumerate(axs.flat):
-        p=snowflake(n); draw_path(ax,p); ax.set_title(f&#x27;{n} 阶 · {len(p.segments):,} 条线段&#x27;)
-        stats.append({&#x27;order&#x27;:n,&#x27;segments&#x27;:len(p.segments),&#x27;perimeter&#x27;:900*(4/3)**n,&#x27;closure_error&#x27;:math.hypot(p.x,p.y)})
-    fig.suptitle(&#x27;科赫雪花 / 递归使局部规则生长&#x27;, fontsize=20)
-    save_fig(fig,&#x27;koch&#x27;); save_json(&#x27;koch&#x27;,stats)
-    fig, ax = plt.subplots(figsize=(14, 4))
-    for i, ch in enumerate(&#x27;20261211&#x27;):
-        for name, (a,b) in SEGMENTS.items():
-            active=name in DIGITS[ch]; dx=i*1.6+(0.5 if i&gt;=4 else 0)+(0.5 if i&gt;=6 else 0)
-            ax.plot([a[0]+dx,b[0]+dx],[a[1],b[1]],color=COLORS[0] if active else &#x27;#e1e8f3&#x27;,lw=8,solid_capstyle=&#x27;round&#x27;)
-    ax.set_aspect(&#x27;equal&#x27;); ax.axis(&#x27;off&#x27;); ax.set_title(&#x27;七段数码管 · 固定实验日期 2026-12-11&#x27;,pad=28)
-    save_fig(fig,&#x27;digital-date&#x27;)
-    from .common import OUT
-    (OUT/&#x27;grid.txt&#x27;).write_text(grid(),encoding=&#x27;utf-8&#x27;)
-    return {&#x27;koch&#x27;:stats,&#x27;trajectory_segments&#x27;:len(read_trajectory(DATA/&#x27;trajectory.txt&#x27;).segments)}
-
-
-def show_turtle(mode=&#x27;koch&#x27;, close_after=None):
-    # Windows venv 的 Tk 库位于基础 Python 安装目录；只使用实际存在的安装文件。
-    import os
-    import sys
-    from pathlib import Path
-    for variable, library in [(&#x27;TCL_LIBRARY&#x27;,&#x27;tcl8.6&#x27;),(&#x27;TK_LIBRARY&#x27;,&#x27;tk8.6&#x27;)]:
-        folder=Path(sys.base_prefix)/&#x27;tcl&#x27;/library
-        if sys.platform==&#x27;win32&#x27; and folder.is_dir():os.environ.setdefault(variable,str(folder))
-    import turtle
-    pen = snowflake(3) if mode==&#x27;koch&#x27; else read_trajectory(DATA/&#x27;trajectory.txt&#x27;) if mode==&#x27;trajectory&#x27; else rotating_squares()
-    screen=turtle.Screen(); screen.setup(1000,800); screen.title(&#x27;Python 实验室 · &#x27;+mode); screen.tracer(0)
-    t=turtle.Turtle(); t.hideturtle(); t.pensize(2)
-    for a,b,c in pen.segments:
-        t.penup(); t.goto(*a); t.pendown(); t.pencolor(c); t.goto(*b)
-    screen.update()
-    if close_after:
-        screen.ontimer(screen.bye, close_after)
-    screen.mainloop()
-</code></pre><h3>fractals.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/fractals.py">在GitHub查看 fractals.py</a></p><pre><code>import math
-from .geometry import snowflake,draw_path
-from .common import plt,save_fig,save_json
-
-
-def sierpinski(order,vertices=((0,0),(300,0),(150,150*math.sqrt(3)))):
-    if not isinstance(order,int) or isinstance(order,bool) or not 0&lt;=order&lt;=7:raise ValueError(&#x27;阶数应为 0～7 的整数&#x27;)
-    if order==0:return [vertices]
-    a,b,c=vertices
-    midpoint=lambda p,q:((p[0]+q[0])/2,(p[1]+q[1])/2)
-    ab,bc,ca=midpoint(a,b),midpoint(b,c),midpoint(c,a)
-    return sierpinski(order-1,(a,ab,ca))+sierpinski(order-1,(ab,b,bc))+sierpinski(order-1,(ca,bc,c))
-
-
-def run():
-    from matplotlib.collections import PolyCollection
-    fig,axs=plt.subplots(2,5,figsize=(17,7));metrics=[]
-    for n in range(5):
-        pen=snowflake(n);draw_path(axs[0,n],pen);axs[0,n].set_title(f&#x27;科赫雪花 {n} 阶&#x27;)
-        triangles=sierpinski(n);ax=axs[1,n];ax.add_collection(PolyCollection(triangles,facecolors=&#x27;#245eea&#x27;,edgecolors=&#x27;none&#x27;));ax.autoscale();ax.set_aspect(&#x27;equal&#x27;);ax.axis(&#x27;off&#x27;);ax.set_title(f&#x27;谢尔宾斯基 {n} 阶&#x27;)
-        area=math.sqrt(3)/4*300**2*(8/5-3/5*(4/9)**n)
-        metrics.append({&#x27;order&#x27;:n,&#x27;koch_segments&#x27;:len(pen.segments),&#x27;koch_perimeter&#x27;:900*(4/3)**n,&#x27;koch_area&#x27;:area,&#x27;closure_error&#x27;:math.hypot(pen.x,pen.y),&#x27;sierpinski_triangles&#x27;:len(triangles),&#x27;sierpinski_area_ratio&#x27;:(3/4)**n})
-    fig.suptitle(&#x27;递归实验：替换边与细分三角形&#x27;,fontsize=20);fig.tight_layout();save_fig(fig,&#x27;fractals&#x27;);save_json(&#x27;fractals&#x27;,metrics);return metrics
 </code></pre><h3>Python 运行界面：dashboard_view()</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/assignments/ui.py">查看完整界面代码及依赖导入</a></p><pre><code>def dashboard_view():
-    mode=st.radio(&#x27;实验内容&#x27;,[&#x27;销售数据看板&#x27;,&#x27;学生成绩看板&#x27;,&#x27;递归绘图&#x27;],horizontal=True)
-    if mode==&#x27;递归绘图&#x27;:
-        from labs.geometry import snowflake,draw_path
-        from labs.fractals import sierpinski
-        from labs.common import plt
-        from matplotlib.collections import PolyCollection
-        order=st.slider(&#x27;递归阶数&#x27;,0,5,3)
-        pen=snowflake(order);triangles=sierpinski(order)
-        a,b,c=st.columns(3);a.metric(&#x27;科赫雪花线段数&#x27;,len(pen.segments));b.metric(&#x27;三角形个数&#x27;,len(triangles));c.metric(&#x27;谢尔宾斯基面积比例&#x27;,f&#x27;{(3/4)**order:.4f}&#x27;)
-        fig,axs=plt.subplots(1,2,figsize=(12,5));draw_path(axs[0],pen);axs[0].set_title(f&#x27;{order} 阶科赫雪花&#x27;)
-        axs[1].add_collection(PolyCollection(triangles,facecolors=&#x27;#245eea&#x27;,edgecolors=&#x27;none&#x27;));axs[1].autoscale();axs[1].set_aspect(&#x27;equal&#x27;);axs[1].axis(&#x27;off&#x27;);axs[1].set_title(f&#x27;{order} 阶谢尔宾斯基三角形&#x27;)
-        st.pyplot(fig);plt.close(fig)
-        st.dataframe(pd.DataFrame(read(&#x27;fractals&#x27;)),hide_index=True,width=&#x27;stretch&#x27;);return
+    mode=st.radio(&#x27;实验内容&#x27;,[&#x27;销售数据看板&#x27;,&#x27;学生成绩看板&#x27;],horizontal=True)
     if mode==&#x27;学生成绩看板&#x27;:
         df=pd.read_csv(OUT/&#x27;student-data.csv&#x27;);classroom=st.selectbox(&#x27;班级&#x27;,[&#x27;全部&#x27;,&#x27;一班&#x27;,&#x27;二班&#x27;])
         if classroom!=&#x27;全部&#x27;:df=df[df[&#x27;class&#x27;]==classroom]
@@ -302,4 +90,4 @@ def run():
     a.plotly_chart(px.pie(df.groupby(&#x27;store&#x27;,as_index=False)[&#x27;revenue&#x27;].sum(),names=&#x27;store&#x27;,values=&#x27;revenue&#x27;,hole=.45,title=&#x27;门店销售额占比&#x27;),width=&#x27;stretch&#x27;)
     b.plotly_chart(px.bar(df.groupby([&#x27;store&#x27;,&#x27;category&#x27;],as_index=False)[&#x27;revenue&#x27;].sum(),x=&#x27;store&#x27;,y=&#x27;revenue&#x27;,color=&#x27;category&#x27;,barmode=&#x27;group&#x27;,title=&#x27;门店与品类对比&#x27;),width=&#x27;stretch&#x27;)
     st.subheader(f&#x27;筛选后订单明细（{len(df)} 条）&#x27;);st.dataframe(df,hide_index=True,width=&#x27;stretch&#x27;)
-    st.download_button(&#x27;导出当前筛选 CSV&#x27;,df.to_csv(index=False).encode(&#x27;utf-8-sig&#x27;),file_name=&#x27;filtered-sales.csv&#x27;,mime=&#x27;text/csv&#x27;)</code></pre><div class="post-nav"><a href="assignment-01.html">上一篇：作业1</a><a href="assignment-03.html">下一篇：作业3</a></div></article></main></body></html>
+    st.download_button(&#x27;导出当前筛选 CSV&#x27;,df.to_csv(index=False).encode(&#x27;utf-8-sig&#x27;),file_name=&#x27;filtered-sales.csv&#x27;,mime=&#x27;text/csv&#x27;)</code></pre><div class="post-nav"><a href="assignment-02-turtle.html">上一篇：实验2 · 利用 Turtle 绘制科赫雪花</a><a href="assignment-03.html">下一篇：作业3 · 函数、字符田字格与文件轨迹绘制</a></div></article></main></body></html>

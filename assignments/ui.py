@@ -30,20 +30,22 @@ def excel_view():
     st.subheader('随机投点估计圆周率');st.image(str(OUT/'monte-carlo.png'),width='stretch')
 
 
+def fractal_view():
+    from labs.geometry import snowflake,draw_path
+    from labs.fractals import sierpinski
+    from labs.common import plt
+    from matplotlib.collections import PolyCollection
+    order=st.slider('递归阶数',0,5,3)
+    pen=snowflake(order);triangles=sierpinski(order)
+    a,b,c=st.columns(3);a.metric('科赫雪花线段数',len(pen.segments));b.metric('三角形个数',len(triangles));c.metric('谢尔宾斯基面积比例',f'{(3/4)**order:.4f}')
+    fig,axs=plt.subplots(1,2,figsize=(12,5));draw_path(axs[0],pen);axs[0].set_title(f'{order} 阶科赫雪花')
+    axs[1].add_collection(PolyCollection(triangles,facecolors='#245eea',edgecolors='none'));axs[1].autoscale();axs[1].set_aspect('equal');axs[1].axis('off');axs[1].set_title(f'{order} 阶谢尔宾斯基三角形')
+    st.pyplot(fig);plt.close(fig)
+    st.dataframe(pd.DataFrame(read('fractals')),hide_index=True,width='stretch')
+
+
 def dashboard_view():
-    mode=st.radio('实验内容',['销售数据看板','学生成绩看板','递归绘图'],horizontal=True)
-    if mode=='递归绘图':
-        from labs.geometry import snowflake,draw_path
-        from labs.fractals import sierpinski
-        from labs.common import plt
-        from matplotlib.collections import PolyCollection
-        order=st.slider('递归阶数',0,5,3)
-        pen=snowflake(order);triangles=sierpinski(order)
-        a,b,c=st.columns(3);a.metric('科赫雪花线段数',len(pen.segments));b.metric('三角形个数',len(triangles));c.metric('谢尔宾斯基面积比例',f'{(3/4)**order:.4f}')
-        fig,axs=plt.subplots(1,2,figsize=(12,5));draw_path(axs[0],pen);axs[0].set_title(f'{order} 阶科赫雪花')
-        axs[1].add_collection(PolyCollection(triangles,facecolors='#245eea',edgecolors='none'));axs[1].autoscale();axs[1].set_aspect('equal');axs[1].axis('off');axs[1].set_title(f'{order} 阶谢尔宾斯基三角形')
-        st.pyplot(fig);plt.close(fig)
-        st.dataframe(pd.DataFrame(read('fractals')),hide_index=True,width='stretch');return
+    mode=st.radio('实验内容',['销售数据看板','学生成绩看板'],horizontal=True)
     if mode=='学生成绩看板':
         df=pd.read_csv(OUT/'student-data.csv');classroom=st.selectbox('班级',['全部','一班','二班'])
         if classroom!='全部':df=df[df['class']==classroom]
@@ -128,15 +130,16 @@ def crawler_view():
 def render(number):
     if number not in PROJECTS:st.error('作业编号应为 1～7');st.stop()
     project=PROJECTS[number]
-    st.set_page_config(page_title=f'作业{number} · {project["title"]}',layout='wide',initial_sidebar_state='collapsed')
-    st.title(f'作业{number}：{project["title"]}')
+    label=project.get('label',f'作业{number}')
+    st.set_page_config(page_title=f'{label} · {project["title"]}',layout='wide',initial_sidebar_state='collapsed')
+    st.title(f'{label}：{project["title"]}')
     st.caption('Python 3.13 · 实际程序运行界面')
     key=f'run-{number}'
-    if st.button(f'运行作业{number}',type='primary'):
+    if st.button(f'运行{label}',type='primary'):
         with st.spinner('正在执行 Python 计算并写入结果文件…'):
             st.session_state[key]=execute(number)
     if key not in st.session_state:
         st.info('点击运行按钮，执行本作业的 Python 程序。');return
     record=st.session_state[key]
     st.success(f'运行成功 · {record["finished_at"][:19].replace("T"," ")} · 耗时 {record["duration_seconds"]:.3f} 秒')
-    [None,excel_view,dashboard_view,grid_view,containers_view,text_view,agent_view,crawler_view][number]()
+    {1:excel_view,2:dashboard_view,3:grid_view,4:containers_view,5:text_view,6:agent_view,7:crawler_view,8:fractal_view}[number]()

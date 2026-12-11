@@ -1,15 +1,14 @@
 {
   "assignment": 2,
-  "title": "数据看板与 Turtle 递归绘图",
+  "project": "02-dashboard",
+  "title": "数据看板的设计与实现",
   "python": "3.13.0",
-  "started_at": "2026-12-11T16:25:50.549217+08:00",
-  "finished_at": "2026-12-11T16:25:51.427387+08:00",
-  "duration_seconds": 0.878,
+  "started_at": "2026-12-11T16:57:20.216917+08:00",
+  "finished_at": "2026-12-11T16:57:20.437964+08:00",
+  "duration_seconds": 0.221,
   "status": "success",
   "source_sha256": {
-    "dashboard.py": "d04f073f5c03b3ccb0c121fca485f9e4a91f3853033844e040ac637df6f461b2",
-    "geometry.py": "2fc02675c4ca6d3e95d3ee7ee30e7d072ec2e5cd82e99ed1f712557d4563747e",
-    "fractals.py": "8a7c6243630dc682196ded36d7a7000850135c55cb74258d1c6773db1cb46c73"
+    "dashboard.py": "d04f073f5c03b3ccb0c121fca485f9e4a91f3853033844e040ac637df6f461b2"
   },
   "results": {
     "dashboard": {
@@ -18,94 +17,6 @@
       "revenue": 4312.5,
       "profit": 1713.7,
       "margin": 0.39737971014492757
-    },
-    "geometry": {
-      "koch": [
-        {
-          "order": 0,
-          "segments": 3,
-          "perimeter": 900.0,
-          "closure_error": 1.0247593068766006e-13
-        },
-        {
-          "order": 1,
-          "segments": 12,
-          "perimeter": 1200.0,
-          "closure_error": 4.4938668397781776e-14
-        },
-        {
-          "order": 2,
-          "segments": 48,
-          "perimeter": 1600.0,
-          "closure_error": 1.2680749462088235e-13
-        },
-        {
-          "order": 3,
-          "segments": 192,
-          "perimeter": 2133.333333333333,
-          "closure_error": 1.4434743880513636e-13
-        },
-        {
-          "order": 4,
-          "segments": 768,
-          "perimeter": 2844.444444444444,
-          "closure_error": 8.484457719368171e-14
-        },
-        {
-          "order": 5,
-          "segments": 3072,
-          "perimeter": 3792.5925925925912,
-          "closure_error": 3.1064825866535594e-14
-        }
-      ],
-      "trajectory_segments": 5
-    },
-    "fractals": [
-      {
-        "order": 0,
-        "koch_segments": 3,
-        "koch_perimeter": 900.0,
-        "koch_area": 38971.143170299736,
-        "closure_error": 1.0247593068766006e-13,
-        "sierpinski_triangles": 1,
-        "sierpinski_area_ratio": 1.0
-      },
-      {
-        "order": 1,
-        "koch_segments": 12,
-        "koch_perimeter": 1200.0,
-        "koch_area": 51961.52422706632,
-        "closure_error": 4.4938668397781776e-14,
-        "sierpinski_triangles": 3,
-        "sierpinski_area_ratio": 0.75
-      },
-      {
-        "order": 2,
-        "koch_segments": 48,
-        "koch_perimeter": 1600.0,
-        "koch_area": 57735.026918962576,
-        "closure_error": 1.2680749462088235e-13,
-        "sierpinski_triangles": 9,
-        "sierpinski_area_ratio": 0.5625
-      },
-      {
-        "order": 3,
-        "koch_segments": 192,
-        "koch_perimeter": 2133.333333333333,
-        "koch_area": 60301.02811536091,
-        "closure_error": 1.4434743880513636e-13,
-        "sierpinski_triangles": 27,
-        "sierpinski_area_ratio": 0.421875
-      },
-      {
-        "order": 4,
-        "koch_segments": 768,
-        "koch_perimeter": 2844.444444444444,
-        "koch_area": 61441.473091537955,
-        "closure_error": 8.484457719368171e-14,
-        "sierpinski_triangles": 81,
-        "sierpinski_area_ratio": 0.31640625
-      }
-    ]
+    }
   }
 }

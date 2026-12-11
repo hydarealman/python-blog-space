@@ -14,11 +14,11 @@ def execute(number):
     result={}
     for module in project['modules']:
         result[module]=importlib.import_module('labs.'+module).run()
-    record={'assignment':number,'title':project['title'],'python':platform.python_version(),
+    record={'assignment':project.get('number',number),'project':project['slug'],'title':project['title'],'python':platform.python_version(),
             'started_at':started.isoformat(),'finished_at':datetime.now(ZoneInfo('Asia/Shanghai')).isoformat(),
             'duration_seconds':round(time.perf_counter()-clock,3),'status':'success',
             'source_sha256':{name:hashlib.sha256((ROOT/'labs'/name).read_bytes()).hexdigest() for name in project['sources']},'results':result}
-    save_json(f'assignment-{number:02}-run',record)
+    save_json(project.get('article_id',f'assignment-{number:02}')+'-run',record)
     return record
 
 
