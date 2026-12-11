@@ -1,10 +1,11 @@
 {
   "assignment": 5,
+  "project": "05-wordcloud",
   "title": "中文分词、词频统计与词云",
   "python": "3.13.0",
-  "started_at": "2026-12-11T16:25:53.305747+08:00",
-  "finished_at": "2026-12-11T16:25:55.636227+08:00",
-  "duration_seconds": 2.33,
+  "started_at": "2026-12-11T17:14:28.781606+08:00",
+  "finished_at": "2026-12-11T17:14:31.212889+08:00",
+  "duration_seconds": 2.431,
   "status": "success",
   "source_sha256": {
     "text_analysis.py": "6a30d2917afff004a14e1d6c858db815ec228d2811fee74beecfcc415b1488a6"

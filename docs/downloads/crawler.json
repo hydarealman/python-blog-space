@@ -39,27 +39,27 @@
   ],
   "requests": [
     {
-      "url": "http://127.0.0.1:56586/robots.txt",
+      "url": "http://127.0.0.1:51011/robots.txt",
       "status": 200,
-      "elapsed": 0.0316,
+      "elapsed": 0.0151,
       "attempt": 1
     },
     {
-      "url": "http://127.0.0.1:56586/index.html",
+      "url": "http://127.0.0.1:51011/index.html",
       "status": 200,
-      "elapsed": 0.002,
+      "elapsed": 0.0132,
       "attempt": 1
     },
     {
-      "url": "http://127.0.0.1:56586/pages/page2.html",
+      "url": "http://127.0.0.1:51011/pages/page2.html",
       "status": 200,
-      "elapsed": 0.0023,
+      "elapsed": 0.0252,
       "attempt": 1
     },
     {
-      "url": "http://127.0.0.1:56586/pages/page3.html",
+      "url": "http://127.0.0.1:51011/pages/page3.html",
       "status": 200,
-      "elapsed": 0.0258,
+      "elapsed": 0.0197,
       "attempt": 1
     }
   ],

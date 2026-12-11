@@ -1,44 +1,31 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业1：Python 基础练习与 Excel 自动报表 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业1</div><article class="post"><h1>作业1：Python 基础练习与 Excel 自动报表</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/01-basics-excel">本作业GitHub源码</a><a href="../downloads/assignment-01.zip" download>下载本作业项目</a></div>
-<p>本次作业分为基础程序和文件处理两部分。基础部分练习输入输出、循环、排列和随机数；文件处理部分读取销售工作簿，完成数据校验、去重、月份汇总，并生成可以继续编辑的 Excel 报表。</p>
-<h2 id="_1">一、实验目的与任务</h2>
-<p>掌握 Python 函数、循环和容器的基本用法；学会使用 openpyxl 读取和写入工作簿；能够区分数据重复、数据冲突和字段错误，并将异常定位到原始行。实验最终生成三个工作表，分别保存有效明细、月度统计和异常说明。</p>
-<p>基础练习包括购物小票、摄氏温度换算、BMI、阶乘求和、不重复三位数、固定种子随机序列、随机字符串和旋转方形。随机投点部分进一步比较不同样本数量对圆周率估计的影响。</p>
-<h2 id="excel">二、Excel 输入数据与处理规则</h2>
-<p>输入文件为 <code>data/sales-input.xlsx</code>，包含订单号、日期、销售员、产品、数量、单价和地区七列，共16条记录。除正常销售外，还特意加入以下情况，以检查程序是否只会处理理想输入：</p>
-<ul>
-<li>同一条订单使用不同日期分隔符、文本数字及带空格的姓名重复录入。</li>
-<li>相同订单号出现不同数量，构成内容冲突。</li>
-<li>日期不存在、销售员为空、数量为零、单价为负、数量写成中文。</li>
-<li>一条有效订单属于12月，不应计入11月总额。</li>
-</ul>
-<p>读取时根据表头寻找列位置，字段顺序改变不会影响取值。日期统一为 <code>YYYY-MM-DD</code>，文本去掉两侧空格；数量必须为正整数，单价必须为有限正数。金额使用 Decimal 计算。</p>
-<p>规范化后完全相同的行只保留第一次。同一订单号的内容不一致时，相关候选记录全部进入异常表，防止程序随意选择一条作为正确数据。</p>
-<h2 id="_2">三、程序实现过程</h2>
-<p>第一步用 <code>normalize()</code> 完成单行校验。第二步用集合识别完全重复的数据，用字典汇总同一订单号的候选内容。第三步剔除冲突订单，再按月份筛选。最后由 openpyxl 写入报表，并设置表头、列宽、筛选范围和冻结首行。</p>
+<p>这次把销售记录整理成一份月度报表。输入中有重复订单、同号订单冲突和几种错误数据，程序需要把它们分开处理，不能直接把所有行相加。</p>
+<h2 id="_1">读取和整理销售记录</h2>
+<p><code>data/sales-input.xlsx</code> 有16条记录，字段是订单号、日期、销售员、产品、数量、单价和地区。程序按表头查找列，因此调整列的顺序后仍能读取。</p>
+<p>读取后先去掉姓名等文本两侧的空格，将日期统一为 <code>YYYY-MM-DD</code>。数量必须是正整数，单价必须是有限正数，金额使用 Decimal 计算。11月31日、空销售员、零数量、负单价和中文数量都进入异常表。</p>
+<p>重复和冲突采用两种处理方法：规范化后所有字段都相同，只保留第一次；订单号相同而内容不同，则把这个订单号的相关记录全部隔离。例如O01的两种录入格式可以合并，O02的数量不同，不能凭录入顺序决定哪条正确。</p>
 <pre><code class="language-python">selected = [row for row in valid if row[1].startswith(month)]
 total = sum((row[4] * row[5] for row in selected), Decimal(0))
 </code></pre>
-<p>工作簿的“有效明细”保留所有月份的有效数据，“月度统计”只计算指定月份，两张表的人数或条数不能混为一谈。</p>
-<h2 id="_3">四、项目实际运行截图</h2>
-<p><img alt="运行 Python 作业后得到 Excel 明细和统计指标" height="720" loading="lazy" src="../assets/runs/01-excel-run.jpg" width="1280"/></p>
-<p>运行按钮触发 Python 读取输入表、校验记录并重新写入输出工作簿。界面显示运行完成时间，下面的表格直接读取这次生成的 Excel 文件。</p>
-<p><img alt="异常记录及其对应原因" height="720" loading="lazy" src="../assets/runs/01-excel-issues.jpg" width="1280"/></p>
-<p>异常表保留输入行号。订单 O02 的两条不同内容被一并隔离；O01 的另一种格式被识别为重复。</p>
-<h2 id="_4">五、运行结果与核对</h2>
+<p>报表分为“有效明细”“月度统计”“异常说明”三个工作表。有效明细保留所有月份的数据，月度统计只汇总所选月份。</p>
+<h2 id="_2">查看报表</h2>
+<p>程序打开后显示样例数据，也可以选择另一个Excel文件，选好月份后点击“生成报表”。</p>
+<p><img alt="销售报表程序" height="720" loading="lazy" src="../assets/runs/report-overview.jpg" width="1280"/></p>
+<p>本次16条输入分为8条有效记录和8条异常记录，有效记录中有一条属于12月。11月共7笔订单，金额289.00元。</p>
 <table>
 <thead>
 <tr>
-<th>核对项</th>
+<th>检查项</th>
 <th style="text-align: right;">结果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>输入记录</td>
+<td>输入行数</td>
 <td style="text-align: right;">16</td>
 </tr>
 <tr>
-<td>全部月份有效记录</td>
+<td>有效记录（全部月份）</td>
 <td style="text-align: right;">8</td>
 </tr>
 <tr>
@@ -46,28 +33,29 @@ total = sum((row[4] * row[5] for row in selected), Decimal(0))
 <td style="text-align: right;">8</td>
 </tr>
 <tr>
-<td>11月有效订单</td>
+<td>11月订单数</td>
 <td style="text-align: right;">7</td>
 </tr>
 <tr>
 <td>11月销售额</td>
-<td style="text-align: right;">289.00 元</td>
+<td style="text-align: right;">289.00元</td>
 </tr>
 </tbody>
 </table>
-<p>先核对 <code>16=8+8</code>，确保没有记录无故消失，再手工检查11月金额。12月订单保留在有效明细中，但不参与11月汇总。实际输出文件为 <code>outputs/sales-report.xlsx</code>。</p>
-<h2 id="_5">六、基础程序与随机投点</h2>
-<p>阶乘求和采用递推方式，上一项阶乘乘以当前整数即可得到下一项；<code>1!+…+10!</code> 的结果为4,037,913。从1、2、3、4中选择三个不同数字，可得到24个三位数。身高1.75米、体重68千克时，BMI 的计算值约为22.204082。</p>
-<p>投点程序在单位正方形内生成均匀随机点，以 <code>x*x+y*y&lt;=1</code> 判断是否落入四分之一圆，估计式为 <code>4*inside/total</code>。固定种子为2026，20,000个点中有15,790个点在圆内，得到π估计值3.158，绝对误差约0.016407。<code>math.pi</code> 仅用于最后比较误差。</p>
-<p><img alt="基础计算及圆周率投点程序的实际界面" height="720" loading="lazy" src="../assets/runs/01-basics-pi.jpg" width="1280"/></p>
-<p>增加样本量会降低典型随机波动，但不能保证每次增加点数，某一次实验的绝对误差都更小。固定随机种子可以复现实验，不代表随机估计不存在误差。</p>
-<h2 id="_6">七、运行命令与思考</h2>
+<p><img alt="异常行与处理原因" height="720" loading="lazy" src="../assets/runs/report-issues.jpg" width="1280"/></p>
+<p>异常表中的行号对应输入工作簿，方便逐行查回。先检查 <code>16=8+8</code>，再单独核对11月金额，能发现遗漏记录和月份筛选错误。</p>
+<h2 id="_3">基础计算和随机投点</h2>
+<p>基础练习包括小票输出、温度换算、BMI、阶乘求和、不重复三位数、随机序列、随机字符串及旋转方形。旋转方形的轨迹实现放在 <code>geometry.py</code> 中。</p>
+<p>阶乘求和保留上一项的阶乘，再乘当前整数。<code>1!+…+10!</code> 得到4,037,913；从1、2、3、4中选三个不同数字可以组成24个三位数；身高1.75米、体重68千克时，BMI约为22.204082。</p>
+<p><img alt="基础计算结果" height="720" loading="lazy" src="../assets/runs/basic-calculations.jpg" width="1280"/></p>
+<p>圆周率练习在单位正方形内投点，用 <code>x*x+y*y&lt;=1</code> 判断圆内点，以 <code>4*inside/total</code> 估计π。种子固定为2026，20,000个点中有15,790个在圆内，估计值为3.158，绝对误差约0.016407。<code>math.pi</code> 只用于比较误差。</p>
+<p><img alt="随机投点和估计值对比" height="720" loading="lazy" src="../assets/runs/random-points.jpg" width="1280"/></p>
+<p>扩大样本通常能减小随机波动，但某一次计算的误差不一定每次都下降。固定种子用于重复核对同一组结果。</p>
+<h2 id="_4">运行</h2>
 <pre><code class="language-powershell">python assignments/01-basics-excel/main.py
 python -m streamlit run assignments/01-basics-excel/main.py -- --ui
 </code></pre>
-<p>第一条命令直接运行全部计算并保存结果；第二条启动截图中的 Python 操作界面。</p>
-<p>为什么先规范化再去重？因为日期、空格和数字存储类型的差异可能只是录入格式不同。为什么冲突不能按第一次录入处理？因为仅凭顺序无法判断哪条订单内容真实。为什么不能先筛月份再检查冲突？因为同一订单在不同月份出现矛盾时，也应被识别。</p>
-<p>这次实验将数据校验、业务统计和 Excel 显示分开，使错误能够在进入汇总之前被发现。运行结果既可以在界面查看，也可以打开工作簿逐行复核。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:25:49，耗时 0.74 秒。</p><p class="filelinks"><a href="../downloads/basics.json">basics.json</a><a href="../downloads/monte-carlo.json">monte-carlo.json</a><a href="../downloads/monte-carlo.png">monte-carlo.png</a><a href="../downloads/excel-report.json">excel-report.json</a><a href="../downloads/sales-report.xlsx">sales-report.xlsx</a></p><h2 id="source-code">完整源码</h2><h3>basics.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/basics.py">在GitHub查看 basics.py</a></p><pre><code>&quot;&quot;&quot;基础题的纯函数实现，包含明确的边界校验。&quot;&quot;&quot;
+<p>第一条命令生成结果文件，第二条打开报表程序。输出工作簿为 <code>outputs/sales-report.xlsx</code>。</p><h2>结果文件</h2><p class="filelinks"><a href="../downloads/basics.json">basics.json</a><a href="../downloads/monte-carlo.json">monte-carlo.json</a><a href="../downloads/monte-carlo.png">monte-carlo.png</a><a href="../downloads/excel-report.json">excel-report.json</a><a href="../downloads/sales-report.xlsx">sales-report.xlsx</a></p><h2 id="source-code">完整源码</h2><h3>basics.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/basics.py">在GitHub查看 basics.py</a></p><pre><code>&quot;&quot;&quot;基础题的纯函数实现，包含明确的边界校验。&quot;&quot;&quot;
 import itertools
 import math
 import random
@@ -214,15 +202,25 @@ def run():
     result={&#x27;seed&#x27;:2026,&#x27;samples&#x27;:[{&#x27;n&#x27;:n,&#x27;inside&#x27;:sum(estimate_pi(n)[1]),&#x27;pi&#x27;:v,&#x27;absolute_error&#x27;:abs(v-math.pi)} for n,v in zip(counts,values)]}
     save_json(&#x27;monte-carlo&#x27;,result);return result
 </code></pre><h3>Python 运行界面：excel_view()</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/assignments/ui.py">查看完整界面代码及依赖导入</a></p><pre><code>def excel_view():
+    section=st.radio(&#x27;查看内容&#x27;,[&#x27;销售报表&#x27;,&#x27;基础计算&#x27;,&#x27;随机投点&#x27;],horizontal=True,key=&#x27;report_section&#x27;)
+    if section==&#x27;基础计算&#x27;:
+        basic=read(&#x27;basics&#x27;);a,b,c=st.columns(3);a.metric(&#x27;1!＋…＋10!&#x27;,basic[&#x27;factorial_sum_10&#x27;]);b.metric(&#x27;不重复三位数&#x27;,len(basic[&#x27;three_digit_numbers&#x27;]));c.metric(&#x27;BMI&#x27;,basic[&#x27;bmi&#x27;])
+        st.code(&#x27;三位数：&#x27;+&#x27;, &#x27;.join(map(str,basic[&#x27;three_digit_numbers&#x27;]))+&#x27;\n随机数：&#x27;+str(basic[&#x27;seeded_numbers&#x27;]),language=&#x27;text&#x27;)
+        st.text(basic[&#x27;receipt&#x27;]);return
+    if section==&#x27;随机投点&#x27;:
+        st.image(str(OUT/&#x27;monte-carlo.png&#x27;),width=&#x27;stretch&#x27;);st.dataframe(pd.DataFrame(read(&#x27;monte-carlo&#x27;)[&#x27;samples&#x27;]),hide_index=True,width=&#x27;stretch&#x27;);return
+    a,b=st.columns([1,3]);month=a.selectbox(&#x27;统计月份&#x27;,[&#x27;2026-11&#x27;,&#x27;2026-12&#x27;]);source=b.file_uploader(&#x27;销售记录文件（留空使用样例）&#x27;,type=[&#x27;xlsx&#x27;])
+    if st.button(&#x27;生成报表&#x27;):
+        from labs.excel_report import run
+        if source:
+            with tempfile.TemporaryDirectory() as folder:
+                path=Path(folder)/&#x27;input.xlsx&#x27;;path.write_bytes(source.getvalue());run(month,path)
+        else:run(month)
     result=read(&#x27;excel-report&#x27;);a,b,c,d=st.columns(4)
     a.metric(&#x27;输入记录&#x27;,result[&#x27;input_rows&#x27;]);b.metric(&#x27;有效记录&#x27;,result[&#x27;valid_rows_all_months&#x27;])
-    c.metric(&#x27;异常记录&#x27;,result[&#x27;issue_rows&#x27;]);d.metric(&#x27;11月销售额&#x27;,f&#x27;¥{result[&quot;monthly_revenue&quot;]:.2f}&#x27;)
-    st.subheader(&#x27;Excel 清洗后的有效明细&#x27;)
+    c.metric(&#x27;异常记录&#x27;,result[&#x27;issue_rows&#x27;]);d.metric(result[&#x27;month&#x27;]+&#x27; 销售额&#x27;,f&#x27;¥{result[&quot;monthly_revenue&quot;]:.2f}&#x27;)
+    st.subheader(&#x27;有效明细&#x27;)
     st.dataframe(pd.read_excel(OUT/&#x27;sales-report.xlsx&#x27;,sheet_name=&#x27;有效明细&#x27;),hide_index=True,width=&#x27;stretch&#x27;)
-    st.subheader(&#x27;异常记录与处理原因&#x27;)
+    st.subheader(&#x27;异常记录&#x27;)
     st.dataframe(pd.DataFrame(result[&#x27;issues&#x27;]).rename(columns={&#x27;row&#x27;:&#x27;输入行号&#x27;,&#x27;reason&#x27;:&#x27;原因&#x27;}),hide_index=True,width=&#x27;stretch&#x27;)
-    st.download_button(&#x27;下载生成的 Excel 报表&#x27;,(OUT/&#x27;sales-report.xlsx&#x27;).read_bytes(),file_name=&#x27;sales-report.xlsx&#x27;)
-    st.subheader(&#x27;基础练习结果&#x27;)
-    basic=read(&#x27;basics&#x27;);a,b,c=st.columns(3);a.metric(&#x27;1!＋…＋10!&#x27;,basic[&#x27;factorial_sum_10&#x27;]);b.metric(&#x27;不重复三位数&#x27;,len(basic[&#x27;three_digit_numbers&#x27;]));c.metric(&#x27;BMI&#x27;,basic[&#x27;bmi&#x27;])
-    st.code(&#x27;三位数：&#x27;+&#x27;, &#x27;.join(map(str,basic[&#x27;three_digit_numbers&#x27;]))+&#x27;\n固定种子随机数：&#x27;+str(basic[&#x27;seeded_numbers&#x27;]),language=&#x27;text&#x27;)
-    st.subheader(&#x27;随机投点估计圆周率&#x27;);st.image(str(OUT/&#x27;monte-carlo.png&#x27;),width=&#x27;stretch&#x27;)</code></pre><div class="post-nav"><a href="assignment-02-turtle.html">下一篇：实验2 · 利用 Turtle 绘制科赫雪花</a></div></article></main></body></html>
+    st.download_button(&#x27;下载生成的 Excel 报表&#x27;,(OUT/&#x27;sales-report.xlsx&#x27;).read_bytes(),file_name=&#x27;sales-report.xlsx&#x27;)</code></pre><div class="post-nav"><a href="assignment-02-turtle.html">下一篇：实验2 · 利用 Turtle 绘制科赫雪花</a></div></article></main></body></html>

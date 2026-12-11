@@ -1,39 +1,27 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业5：中文分词、词频统计与词云 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业5</div><article class="post"><h1>作业5：中文分词、词频统计与词云</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/05-wordcloud">本作业GitHub源码</a><a href="../downloads/assignment-05.zip" download>下载本作业项目</a></div>
-<p>本次作业完成从中文文档到可视化的整个流程：读取文本、清洗、jieba分词、自定义词典、停用词过滤、词频统计、排序和词云生成。词云分为矩形和椭圆掩膜两种，统计结果同时保存为CSV和JSON。</p>
-<h2 id="_1">一、输入与环境</h2>
-<p>输入使用设备预约、设备借还和设备维护三份样例文档。自定义词典位于 <code>data/userdict.txt</code>，停用词表位于 <code>data/stopwords.txt</code>。分词、词云、表格和条形图均使用这一批输入，不分别维护数份词频数据。</p>
-<p>Windows环境使用微软雅黑显示中文。没有中文字体时，词频仍可计算，但图像可能出现方框或乱码，因此程序在生成词云前检查字体是否可用。</p>
-<h2 id="_2">二、文本清洗与分词</h2>
-<p>把汉字以外的连续字符替换为空格，而不是直接删除。这样，原先由标点分隔的两个句子不会粘接成一段新词。jieba读取自定义词典后，将“设备预约”“预约冲突”“资产编号”等领域词保留为整体。</p>
+<p>用设备预约、借还和维护三份文档做中文词频统计，再生成矩形和椭圆两种词云。这里先检查词频表，再看图片，避免词语拆分不对却没有发现。</p>
+<h2 id="_1">分词前的处理</h2>
+<p>正文按UTF-8读取，把汉字以外的连续字符替换为空格。标点两侧的文字因此仍有间隔，不会直接连成新的词。</p>
+<p><code>data/userdict.txt</code> 包含“设备预约”“预约冲突”“资产编号”等词，<code>data/stopwords.txt</code> 保存要过滤的词。jieba分词后，去掉单字和停用词，再交给Counter计数。</p>
 <pre><code class="language-python">clean = re.sub(r'[^\u4e00-\u9fff]+', ' ', text)
 words = segmenter.lcut(clean)
 counts = Counter(w for w in words if len(w) &gt; 1 and w not in stop)
 </code></pre>
-<p>停用词和单字在计数之前过滤，词频使用Counter统计。同频词按词语字典顺序排列，保证同一环境下输出次序稳定。</p>
-<h2 id="_3">三、自定义词典是否生效</h2>
-<p>使用“发现预约冲突时，设备预约系统应提示可选时段。”作为对照。默认分词会把“预约冲突”和“设备预约”拆成较小单位；加载词典后，两个领域词按整体保留。</p>
-<p>这一步要直接检查分词列表。最终词云好看，并不能证明自定义词典已经被加载。</p>
-<h2 id="_4">四、项目实际运行截图</h2>
-<p><img alt="实际运行中文分词与词云程序" height="720" loading="lazy" src="../assets/runs/05-wordcloud-run.jpg" width="1280"/></p>
-<p>本次运行读取3份文档，过滤后累计135次有效词语，包含67个不同词语。程序先得到完整词频表，再生成Top10条形图与词云。</p>
-<p><img alt="矩形词云、椭圆词云和词频明细的真实程序界面" height="720" loading="lazy" src="../assets/runs/05-wordcloud-detail.jpg" width="1280"/></p>
-<p>矩形词云和椭圆词云使用相同词频。椭圆掩膜在椭圆内部为0、外部为255，使词语只在指定区域排布；固定随机种子2026，便于复现布局。</p>
-<h2 id="_5">五、结果文件与检查</h2>
-<ul>
-<li><code>word-frequency.csv</code>：全部词语与频数，使用UTF-8 BOM，方便Excel打开。</li>
-<li><code>text-analysis.json</code>：文档数、词次数、词语种数、Top10及分词对照。</li>
-<li><code>wordcloud-rectangle.png</code>：矩形词云。</li>
-<li><code>wordcloud.png</code>：椭圆词云。</li>
-<li><code>text-analysis.png</code>：Top10条形图与词云的对照图。</li>
-</ul>
-<p>核对时以CSV的数值为准：词云字号表达相对高低，但不适合精确读出次数。还应检查停用词是否残留、领域词是否拆开，以及图中是否出现乱码。</p>
-<h2 id="_6">六、常见问题与处理</h2>
-<p>文件找不到时，程序使用项目文件的绝对位置定位输入，避免工作目录不同导致路径错误。字体找不到时，应修正字体路径，而不是仅修改编码。输入只有标点或过滤后没有词语时，程序明确报告无有效词语，避免交给词云库后得到难懂的异常。</p>
-<h2 id="_7">七、运行方法与实验分析</h2>
+<p>同频词按词语顺序排列。中文图像使用微软雅黑字体，找不到字体时需要先修正路径。</p>
+<h2 id="_2">词频和词云</h2>
+<p><img alt="词频统计" height="720" loading="lazy" src="../assets/runs/text-wordcloud.jpg" width="1280"/></p>
+<p>这批输入过滤后有135次有效词语、67个不同词语。“记录”和“设备预约”各出现8次。完整数据写入CSV，条形图显示前10项，词云使用全部词频。</p>
+<p><img alt="两种词云和词频表" height="720" loading="lazy" src="../assets/runs/text-wordcloud-details.jpg" width="1280"/></p>
+<p>矩形和椭圆词云使用相同计数。椭圆内部的掩膜值为0，外部为255；种子固定为2026，用来重复比较图形排布。字号能表示相对高低，具体次数仍需查看CSV。</p>
+<h2 id="_3">检查自定义词典</h2>
+<p>对“发现预约冲突时，设备预约系统应提示可选时段。”进行两次分词。默认词典会拆开“预约冲突”和“设备预约”，加载自定义词典后，这两个词按整体保留。</p>
+<p>程序保留两组分词列表，方便直接查看。输入只有标点或过滤后没有词语时，会提示没有有效词语。</p>
+<h2 id="_4">运行和输出</h2>
 <pre><code class="language-powershell">python assignments/05-wordcloud/main.py
 python -m streamlit run assignments/05-wordcloud/main.py -- --ui
 </code></pre>
-<p>词云的主要工作发生在绘制之前。清洗方法决定边界，词典决定词语单位，停用词决定保留范围，统计结果才决定字号。阅读结果时，高频词只能提示值得关注的概念，不能替代对原文的理解。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:25:55，耗时 2.33 秒。</p><p class="filelinks"><a href="../downloads/text-analysis.json">text-analysis.json</a><a href="../downloads/word-frequency.csv">word-frequency.csv</a><a href="../downloads/wordcloud.png">wordcloud.png</a><a href="../downloads/wordcloud-rectangle.png">wordcloud-rectangle.png</a><a href="../downloads/text-analysis.png">text-analysis.png</a></p><h2 id="source-code">完整源码</h2><h3>text_analysis.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/text_analysis.py">在GitHub查看 text_analysis.py</a></p><pre><code>from collections import Counter
+<p><code>word-frequency.csv</code> 保存完整词频，<code>text-analysis.json</code> 保存统计数和分词比较，<code>wordcloud-rectangle.png</code> 与 <code>wordcloud.png</code> 分别是两种词云。CSV使用UTF-8 BOM，便于Excel打开。</p>
+<p>检查时重点看领域词是否拆开、停用词是否残留，以及图片是否出现中文方框。高频词能帮助找到文档中反复讨论的内容，具体含义还需要结合原句阅读。</p><h2>结果文件</h2><p class="filelinks"><a href="../downloads/text-analysis.json">text-analysis.json</a><a href="../downloads/word-frequency.csv">word-frequency.csv</a><a href="../downloads/wordcloud.png">wordcloud.png</a><a href="../downloads/wordcloud-rectangle.png">wordcloud-rectangle.png</a><a href="../downloads/text-analysis.png">text-analysis.png</a></p><h2 id="source-code">完整源码</h2><h3>text_analysis.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/text_analysis.py">在GitHub查看 text_analysis.py</a></p><pre><code>from collections import Counter
 from functools import lru_cache
 import re
 import jieba
@@ -80,5 +68,5 @@ def run(text=None):
     r=read(&#x27;text-analysis&#x27;);a,b,c=st.columns(3);a.metric(&#x27;输入文档&#x27;,r[&#x27;documents&#x27;]);b.metric(&#x27;有效词次数&#x27;,r[&#x27;tokens&#x27;]);c.metric(&#x27;不同词语&#x27;,r[&#x27;unique_words&#x27;])
     st.image(str(OUT/&#x27;text-analysis.png&#x27;),width=&#x27;stretch&#x27;)
     a,b=st.columns(2);a.subheader(&#x27;矩形词云&#x27;);a.image(str(OUT/&#x27;wordcloud-rectangle.png&#x27;),width=&#x27;stretch&#x27;);b.subheader(&#x27;椭圆掩膜词云&#x27;);b.image(str(OUT/&#x27;wordcloud.png&#x27;),width=&#x27;stretch&#x27;)
-    a,b=st.columns(2);a.subheader(&#x27;实际词频表&#x27;);a.dataframe(pd.read_csv(OUT/&#x27;word-frequency.csv&#x27;).head(15),hide_index=True,width=&#x27;stretch&#x27;);b.subheader(&#x27;分词配置比较&#x27;);b.json(r[&#x27;segmentation&#x27;])
+    a,b=st.columns(2);a.subheader(&#x27;词频表&#x27;);a.dataframe(pd.read_csv(OUT/&#x27;word-frequency.csv&#x27;).head(15),hide_index=True,width=&#x27;stretch&#x27;);b.subheader(&#x27;分词比较&#x27;);b.json(r[&#x27;segmentation&#x27;])
     st.download_button(&#x27;下载完整词频 CSV&#x27;,(OUT/&#x27;word-frequency.csv&#x27;).read_bytes(),file_name=&#x27;word-frequency.csv&#x27;)</code></pre><div class="post-nav"><a href="assignment-04.html">上一篇：作业4 · 列表、元组与集合的特性探究</a><a href="assignment-06.html">下一篇：作业6 · 本地文档审查与摘要 Agent</a></div></article></main></body></html>

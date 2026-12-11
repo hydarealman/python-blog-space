@@ -2,7 +2,7 @@
 
 博客：https://hydarealman.github.io/python-blog-space/
 
-每份作业包含运行入口、实验代码、输入数据、结果文件和实际 Python 界面截图。
+每份作业包含运行入口、实验代码、输入数据、结果文件和程序运行截图。
 
 | 作业 | 题目 | 项目入口 | 核心实现 |
 | --- | --- | --- | --- |
@@ -24,13 +24,13 @@ python assignments/07-crawler/main.py
 python -m streamlit run assignments/07-crawler/main.py -- --ui
 ```
 
-将最后两条命令中的目录替换为对应作业即可。也可以使用 `python -m streamlit run assignments/app.py`，打开网址后通过 `?assignment=1` 至 `?assignment=7` 选择作业；独立科赫雪花实验使用 `?assignment=8`。
+将最后两条命令中的目录替换为对应作业即可。
 
 ## 文件位置
 
 - `assignments/`：八份作业入口和 Python 操作界面。
 - `labs/`：各实验的具体实现；`data/`：样例输入。
-- `outputs/`：计算结果和每份作业的真实运行记录。
+- `outputs/`：计算结果和每份作业的运行记录。
 - `screenshots/assignments/`：Python 程序界面实际截图。
 - `articles/assignment-01.md` 至 `assignment-07.md`：博客正文。
 - `docs/`：八篇文章及下载文件。

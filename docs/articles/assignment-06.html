@@ -1,35 +1,25 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业6：本地文档审查与摘要 Agent - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业6</div><article class="post"><h1>作业6：本地文档审查与摘要 Agent</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/06-document-agent">本作业GitHub源码</a><a href="../downloads/assignment-06.zip" download>下载本作业项目</a></div>
-<p>本次作业将文档读取、关键词分析、规则检查、摘要和结果保存组织为一个连续执行的Python流程。输入是TXT或Markdown文档，输出是结构化JSON与HTML报告。</p>
-<h2 id="_1">一、实验目标</h2>
-<p>批量读取本地文档；识别每份文档的关键词；按照预设规则发现缺失信息；提取能在原文找到的摘要句；遇到空文件或错误编码时保留错误信息并继续处理其他文件。</p>
-<p>本实验的摘要采用词频评分与原句抽取。运行方式在本地完成，规则和评分过程都可以直接阅读源码。</p>
-<h2 id="_2">二、流程与模块划分</h2>
-<p>首先发现目录中的TXT和Markdown文件，按UTF-8读取。其次用统一的分词函数统计词频，再对每份文档进行规则审查。最后将每份文件的名称、字符数、关键词、摘要、规则结果和异常信息写入报告。</p>
-<p>读取、分词、摘要、审查和导出分别由函数承担。某个文件失败时，把文件名和原因加入errors列表；成功的文档保存在reports列表，避免一个坏文件终止整批任务。</p>
-<h2 id="_3">三、抽取式摘要如何计算</h2>
-<p>先删除Markdown标题行，再按句末标点分句。对每个句子，将其中出现的关键词频率求和，并除以句子长度。选择评分最高的两句，然后恢复它们在原文中的顺序。</p>
+<p>程序读取一个目录里的TXT和Markdown，提取关键词与摘要，并检查设备文档是否写明资产编号和责任角色。结果保存成JSON和HTML。</p>
+<h2 id="_1">从文件到摘要</h2>
+<p>每份文档分别读取和分词。摘要先去掉Markdown标题行，再按句末标点分句，用句中关键词的词频求和，除以句子长度作为分数。</p>
 <pre><code class="language-python">score = sum(count for word, count in counts.items() if word in sentence)
 score /= max(len(sentence), 1)
 </code></pre>
-<p>长度归一化用于减小长句的天然优势。保留原始顺序有助于上下文连贯。摘要内容直接来自原文，而不是为原文添加新的事实。</p>
-<h2 id="_4">四、规则审查</h2>
-<p>设备管理文档需要能够关联具体资产和责任角色，因此本实验检查“资产编号”和“设备管理员”两个信息点。预约文档未出现资产编号时，给出补充建议；借还和维护文档包含该字段，保留其追溯作用。</p>
-<p>这些规则判断字符串是否出现，不能单独证明管理制度完整。规则应根据文档类型继续细化，而不是将一个布尔结果当成全面审查结论。</p>
-<h2 id="_5">五、项目实际运行截图</h2>
-<p><img alt="文档审查和摘要 Agent 的实际运行界面" height="720" loading="lazy" src="../assets/runs/06-agent-run.jpg" width="1280"/></p>
-<p>三份正常文档全部处理成功，共提取6句摘要。每份报告保留文件名，关键词附带次数，摘要句可回到原文件逐句核对。</p>
-<h2 id="_6">六、实际进行异常文件测试</h2>
-<p>在三份正常文档之外加入一个空TXT和一个无法按UTF-8读取的TXT，再运行一次。程序仍然完成三份正常文档，另有两份文件记录为异常。</p>
-<p><img alt="加入空文件与错误编码文件后实际运行的结果" height="720" loading="lazy" src="../assets/runs/06-agent-fault-test.jpg" width="1280"/></p>
-<p>异常测试报告单独保存为 <code>outputs/agent-fault-test.json</code>。正式报告恢复为正常输入结果，避免异常测试覆盖需要提交的输出。</p>
-<h2 id="_7">七、蒙特卡洛概率验证</h2>
-<p>将语料中的有效词语看作可以重复抽取的总体。设最高频词的单次抽中概率为p，每次有放回抽取5个词，至少命中一次的理论概率为 <code>1-(1-p)**5</code>。</p>
-<p>本次最高频词为“记录”，理论概率约26.3200%；固定种子进行10,000次模拟，实际比例为26.6800%。两者接近，但有限次模拟不要求完全相等。若改成无放回抽样，计算模型也必须相应改变。</p>
-<h2 id="_8">八、运行方法与总结</h2>
+<p>选出最高分的两句后，按它们在原文中的先后顺序排列。摘要保留原句，分数只是一个选句方法；较长的文档还可以按章节选句，减少内容遗漏。</p>
+<p><img alt="文档摘要结果" height="720" loading="lazy" src="../assets/runs/document-summary.jpg" width="1280"/></p>
+<p>三份正常文档各提取两句，共6句。报告同时记录文件名、字符数和前5个关键词，方便回到原文件检查。</p>
+<h2 id="_2">规则检查和异常文件</h2>
+<p>规则检查“资产编号”与“设备管理员”是否出现。预约文档缺少资产编号，报告给出补充建议；借还和维护文档则保留该字段。字符串检查只能识别这些明确的信息点，其他制度要求需要另写规则。</p>
+<p>随后加入一个空TXT和一个错误编码TXT。程序记录错误，继续处理原来的三份文档，结果为3份成功、2份跳过。</p>
+<p><img alt="异常文件记录" height="720" loading="lazy" src="../assets/runs/document-errors.jpg" width="1280"/></p>
+<p>错误记录包含文件名和原因，单独保存在 <code>agent-fault-test.json</code>。正常报告仍保存为 <code>doc-agent.json</code> 和 <code>doc-agent.html</code>。</p>
+<h2 id="_3">抽样概率比较</h2>
+<p>把有效词语看作可重复抽取的总体。最高频词“记录”的单次命中概率为p，每轮有放回抽5个词，至少命中一次的概率为 <code>1-(1-p)**5</code>。</p>
+<p>理论值为26.3200%。固定种子模拟10,000轮，命中比例为26.6800%。有限次抽样会有波动，因此模拟结果只需在合理范围内接近理论值。</p>
 <pre><code class="language-powershell">python assignments/06-document-agent/main.py
 python -m streamlit run assignments/06-document-agent/main.py -- --ui
 </code></pre>
-<p>主要输出为 <code>doc-agent.json</code>、<code>doc-agent.html</code> 和异常测试报告。处理流程的价值在于能够批量执行、保存结构化结果并追溯错误；摘要算法仍有改进空间，例如按实际分词匹配关键词、消除近似重复句、按章节保证覆盖范围。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:25:56，耗时 0.465 秒。</p><p class="filelinks"><a href="../downloads/doc-agent.json">doc-agent.json</a><a href="../downloads/doc-agent.html">doc-agent.html</a><a href="../downloads/agent-fault-test.json">agent-fault-test.json</a></p><h2 id="source-code">完整源码</h2><h3>doc_agent.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/doc_agent.py">在GitHub查看 doc_agent.py</a></p><pre><code>&quot;&quot;&quot;确定性的本地文档处理流程：读取、分词、审查、抽取、验证。&quot;&quot;&quot;
+<p>这个版本使用本地规则和词频选句。读取失败、空文件和编码错误都保留在errors列表中，正常结果保存在reports列表中。</p><h2>结果文件</h2><p class="filelinks"><a href="../downloads/doc-agent.json">doc-agent.json</a><a href="../downloads/doc-agent.html">doc-agent.html</a><a href="../downloads/agent-fault-test.json">agent-fault-test.json</a></p><h2 id="source-code">完整源码</h2><h3>doc_agent.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/doc_agent.py">在GitHub查看 doc_agent.py</a></p><pre><code>&quot;&quot;&quot;确定性的本地文档处理流程：读取、分词、审查、抽取、验证。&quot;&quot;&quot;
 import html
 import math
 import random
@@ -94,7 +84,7 @@ def word_counts(text, custom=True):
             st.subheader(item[&#x27;file&#x27;]);st.write(&#x27; &#x27;.join(item[&#x27;summary&#x27;]));st.write(&#x27;关键词：&#x27;+&#x27;、&#x27;.join(f&#x27;{w}（{n}）&#x27; for w,n in item[&#x27;keywords&#x27;]));st.write(&#x27;审查建议：&#x27;+item[&#x27;review&#x27;][&#x27;recommendation&#x27;])
     if r[&#x27;errors&#x27;]:st.dataframe(pd.DataFrame(r[&#x27;errors&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
     sim=r[&#x27;monte_carlo&#x27;];a,b=st.columns(2);a.metric(&#x27;关键词命中理论概率&#x27;,f&#x27;{sim[&quot;theoretical&quot;]:.4%}&#x27;);b.metric(&#x27;10,000次模拟概率&#x27;,f&#x27;{sim[&quot;empirical&quot;]:.4%}&#x27;)
-    if st.button(&#x27;运行空文件与错误编码测试&#x27;):
+    if st.button(&#x27;检查异常文件样例&#x27;):
         from labs.doc_agent import run
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp)

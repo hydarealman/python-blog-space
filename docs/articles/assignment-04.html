@@ -1,78 +1,63 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业4：列表、元组与集合的特性探究 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业4</div><article class="post"><h1>作业4：列表、元组与集合的特性探究</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/04-containers">本作业GitHub源码</a><a href="../downloads/assignment-04.zip" download>下载本作业项目</a></div>
-<p>本次作业通过具体操作观察列表切片、遍历修改、浅拷贝、可哈希性和集合运算，最后完成去重与选课统计。程序将每组操作前后的结果保存为JSON，并在Python界面中逐项显示。</p>
-<h2 id="_1">一、切片删除的下标如何确定</h2>
-<p>从 <code>a=list(range(10))</code> 开始，执行 <code>del a[::2]</code>，删除原列表下标0、2、4、6、8，剩余 <code>[1,3,5,7,9]</code>。切片选中的下标由操作前的列表确定，不能按每删除一次之后的新位置重新推算。</p>
-<p>程序另外运行正步长、负步长和超范围切片，分别记录被删除的下标与剩余元素。负步长切片的方向必须与起止位置匹配；超范围切片可能为空，不会因为边界超过列表长度就抛出下标异常。</p>
-<p><img alt="容器作业实际运行后的切片删除与浅拷贝结果" height="720" loading="lazy" src="../assets/runs/04-containers-run.jpg" width="1280"/></p>
-<h2 id="_2">二、遍历时删除为什么会漏掉元素</h2>
+<p>这次用几组短代码比较容器操作的结果。每个例子都从一份新的输入开始，避免前一次修改影响后面的实验。</p>
+<h2 id="_1">切片删除和循环删除</h2>
+<p>对 <code>a=list(range(10))</code> 执行 <code>del a[::2]</code>，删除原下标0、2、4、6、8，剩下 <code>[1,3,5,7,9]</code>。切片先按原列表确定位置，不按逐个删除后的新下标计算。</p>
+<p>程序还比较正步长、负步长和超范围切片，表中记录删除的下标与剩余元素。超范围切片可以为空，负步长则要注意起止位置与方向。</p>
+<p><img alt="切片与浅拷贝结果" height="720" loading="lazy" src="../assets/runs/container-slices.jpg" width="1280"/></p>
+<p>遍历时直接删除是另一种情况：</p>
 <pre><code class="language-python">values = [1, 2, 2, 3, 2]
 for value in values:
     if value == 2:
         values.remove(value)
 </code></pre>
-<p>迭代器继续前进时，被删除元素后面的内容已经向左移动，因此可能错过一个元素。对于过滤任务，可以返回一个新列表：</p>
-<pre><code class="language-python">filtered = [value for value in values if value != 2]
-</code></pre>
-<p>两段代码分别在独立的相同输入上运行，避免第二次操作使用第一次已改变的列表。反例用于说明问题，正式过滤使用列表推导式。</p>
-<h2 id="_3">三、浅拷贝复制了什么</h2>
-<p>对 <code>a=[[1],[2]]</code> 执行 <code>b=a.copy()</code> 后，<code>a is b</code> 为False，但 <code>a[0] is b[0]</code> 为True。执行 <code>b[0].append(9)</code>，两个外层列表看到的第一个内部对象都会变为 <code>[1,9]</code>。</p>
-<p>原因是浅拷贝创建了新的外层容器，却仍然引用原来的内部对象。如果任务要求独立修改多层结构，应考虑深拷贝，或者按业务需要重新构造内部对象。</p>
-<h2 id="_4">四、实际判定可哈希性</h2>
-<p>可哈希对象可以作为集合元素或字典键。程序通过真实调用 <code>hash(value)</code> 并捕获TypeError进行判定。</p>
+<p>结果为 <code>[1,3,2]</code>，漏掉了一个2。删除使后面的元素向前移动，迭代器却继续走向下一个位置。改用 <code>[x for x in values if x != 2]</code>，得到 <code>[1,3]</code>。</p>
+<h2 id="_2">浅拷贝和可哈希性</h2>
+<p><code>a=[[1],[2]]</code>，<code>b=a.copy()</code> 后，两个外层列表不同，但 <code>a[0] is b[0]</code> 为True。执行 <code>b[0].append(9)</code>，两边看到的第一个内部列表都会变为 <code>[1,9]</code>。浅拷贝只建立了新的外层容器。</p>
+<p>下面这些对象通过调用 <code>hash()</code> 判断，出现TypeError就记为不可哈希：</p>
 <table>
 <thead>
 <tr>
 <th>对象</th>
-<th>判定</th>
-<th>原因</th>
+<th>可哈希</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>整数、字符串</td>
-<td>可哈希</td>
-<td>支持稳定的哈希值</td>
+<td>是</td>
 </tr>
 <tr>
 <td><code>(1,2)</code></td>
-<td>可哈希</td>
-<td>成员都可哈希</td>
+<td>是</td>
 </tr>
 <tr>
 <td><code>(1,[2])</code></td>
-<td>不可哈希</td>
-<td>元组内部包含列表</td>
+<td>否</td>
 </tr>
 <tr>
 <td><code>((1,2),(3,4))</code></td>
-<td>可哈希</td>
-<td>内部两层均满足要求</td>
+<td>是</td>
 </tr>
 <tr>
 <td>列表、普通集合</td>
-<td>不可哈希</td>
-<td>可变容器不支持作为此类键</td>
+<td>否</td>
 </tr>
 <tr>
 <td><code>frozenset({1,2})</code></td>
-<td>可哈希</td>
-<td>不可变集合</td>
+<td>是</td>
 </tr>
 </tbody>
 </table>
-<p><img alt="程序实际调用 hash 的判定及集合统计结果" height="720" loading="lazy" src="../assets/runs/04-hash-run.jpg" width="1280"/></p>
-<p>元组不可替换成员引用，并不等于所有元组都可哈希；还需要继续检查它的成员。</p>
-<h2 id="_5">五、三种去重方案</h2>
-<p>输入为 <code>[3,1,3,2,1]</code>。集合去重后排序得到 <code>[1,2,3]</code>；循环逐项检查和 <code>list(dict.fromkeys(values))</code> 都得到 <code>[3,1,2]</code>，保留首次出现顺序。</p>
-<p>逐项检查列表是否已有元素，最坏需要O(n²)时间。字典去重在常见情况下平均为O(n)，但要求元素可哈希。不能在没有说明顺序要求和元素类型的情况下，随意用集合替代所有去重逻辑。</p>
-<h2 id="_6">六、选课统计综合应用</h2>
-<p>Python课程名单为202601、202602、202603，数学课程名单为202602、202604。交集是同时选两门的202602；并集共有4人；只选Python的有202601和202603；对称差集对应只选一门课程的学生。</p>
-<p>计算使用集合，写入JSON前将结果排序，以便不同运行之间直接比较输出。人数按去重后的学生编号计算，避免重复登记扩大统计结果。</p>
-<h2 id="_7">七、运行与思考</h2>
+<p><img alt="hash判断和集合运算" height="720" loading="lazy" src="../assets/runs/container-hashes.jpg" width="1280"/></p>
+<p>元组虽然不能替换成员引用，内部仍可能放入列表。判断它能否作为字典键，还要继续检查成员。</p>
+<h2 id="_3">去重和选课统计</h2>
+<p>对 <code>[3,1,3,2,1]</code>，集合去重再排序得到 <code>[1,2,3]</code>；循环检查和 <code>list(dict.fromkeys(values))</code> 得到 <code>[3,1,2]</code>，保留第一次出现的顺序。</p>
+<p>逐项在列表中查找，最坏需要O(n²)时间。字典法平均为O(n)，但要求元素可哈希；包含列表等元素时，可以使用逐项比较的方法。</p>
+<p>Python课程名单为202601、202602、202603，数学名单为202602、202604。交集是202602，并集有4人，只选Python的是202601和202603，对称差集对应只选一门的学生。输出前把集合排序，便于重复比较结果。</p>
 <pre><code class="language-powershell">python assignments/04-containers/main.py
 python -m streamlit run assignments/04-containers/main.py -- --ui
 </code></pre>
-<p>列表适合保留位置和重复项，集合适合成员关系与集合运算，元组适合固定结构的记录。选择容器前，应先明确是否需要顺序、是否允许重复、元素能否作为哈希键，以及内部对象是否会发生修改。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:25:52，耗时 0.001 秒。</p><p class="filelinks"><a href="../downloads/containers.json">containers.json</a></p><h2 id="source-code">完整源码</h2><h3>containers.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/containers.py">在GitHub查看 containers.py</a></p><pre><code>from .common import save_json
+<p>各组结果保存在 <code>outputs/containers.json</code>。</p><h2>结果文件</h2><p class="filelinks"><a href="../downloads/containers.json">containers.json</a></p><h2 id="source-code">完整源码</h2><h3>containers.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/containers.py">在GitHub查看 containers.py</a></p><pre><code>from .common import save_json
 
 
 def is_hashable(value):
@@ -113,9 +98,9 @@ def run():
     result[&#x27;course_statistics&#x27;]={&#x27;python&#x27;:sorted(first),&#x27;math&#x27;:sorted(second),&#x27;both_count&#x27;:len(first&amp;second),&#x27;either_count&#x27;:len(first|second),&#x27;only_python&#x27;:sorted(first-second),&#x27;only_one&#x27;:sorted(first^second)}
     save_json(&#x27;containers&#x27;,result);return result
 </code></pre><h3>Python 运行界面：containers_view()</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/assignments/ui.py">查看完整界面代码及依赖导入</a></p><pre><code>def containers_view():
-    r=read(&#x27;containers&#x27;);st.subheader(&#x27;切片删除：按原列表位置确定删除下标&#x27;)
+    r=read(&#x27;containers&#x27;);st.subheader(&#x27;切片删除&#x27;)
     st.dataframe(pd.DataFrame([{k:str(v) for k,v in row.items()} for row in r[&#x27;slice_experiments&#x27;]]),hide_index=True,width=&#x27;stretch&#x27;)
     a,b=st.columns(2);a.subheader(&#x27;遍历时删除的反例&#x27;);a.code(f&#x27;原始列表 = [1, 2, 2, 3, 2]\n循环删除后 = {r[&quot;unsafe_delete&quot;]}\n推导式过滤 = {r[&quot;safe_filter&quot;]}&#x27;,language=&#x27;python&#x27;)
     b.subheader(&#x27;浅拷贝的对象关系&#x27;);b.json(r[&#x27;shallow_copy&#x27;])
-    st.subheader(&#x27;实际调用 hash() 的判定结果&#x27;);st.dataframe(pd.DataFrame(r[&#x27;hash_experiments&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
+    st.subheader(&#x27;hash() 判断结果&#x27;);st.dataframe(pd.DataFrame(r[&#x27;hash_experiments&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
     st.subheader(&#x27;选课统计与保序去重&#x27;);a,b=st.columns(2);a.json(r[&#x27;course_statistics&#x27;]);b.json(r[&#x27;deduplication&#x27;])</code></pre><div class="post-nav"><a href="assignment-03.html">上一篇：作业3 · 函数、字符田字格与文件轨迹绘制</a><a href="assignment-05.html">下一篇：作业5 · 中文分词、词频统计与词云</a></div></article></main></body></html>

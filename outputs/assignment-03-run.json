@@ -1,10 +1,11 @@
 {
   "assignment": 3,
+  "project": "03-functions-grid",
   "title": "函数、字符田字格与文件轨迹绘制",
   "python": "3.13.0",
-  "started_at": "2026-12-11T16:25:52.230613+08:00",
-  "finished_at": "2026-12-11T16:25:52.313385+08:00",
-  "duration_seconds": 0.083,
+  "started_at": "2026-12-11T17:14:11.129184+08:00",
+  "finished_at": "2026-12-11T17:14:11.237985+08:00",
+  "duration_seconds": 0.109,
   "status": "success",
   "source_sha256": {
     "grid_lab.py": "f18c885dc75fd2be234bb964cfbb0342495470021252883e414f6e416f021c29",

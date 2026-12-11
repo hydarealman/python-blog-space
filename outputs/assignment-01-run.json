@@ -1,10 +1,11 @@
 {
   "assignment": 1,
+  "project": "01-basics-excel",
   "title": "Python 基础练习与 Excel 自动报表",
   "python": "3.13.0",
-  "started_at": "2026-12-11T16:25:49.048964+08:00",
-  "finished_at": "2026-12-11T16:25:49.788556+08:00",
-  "duration_seconds": 0.74,
+  "started_at": "2026-12-11T17:19:08.086310+08:00",
+  "finished_at": "2026-12-11T17:19:08.942843+08:00",
+  "duration_seconds": 0.857,
   "status": "success",
   "source_sha256": {
     "basics.py": "a9e733271719d6687c4652f07b29cf9da111683221eeaea00cc05ae7e2778320",

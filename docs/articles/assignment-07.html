@@ -1,39 +1,29 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业7：静态网页爬虫与面向对象重构 - Python作业博客</title><meta name="description" content="Python课程作业1至作业7的代码、实验过程和运行截图"><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#content">跳到正文</a><header><div class="top"><a class="brand" href="../index.html"><span>Python</span> 作业博客</a><nav><a href="../index.html">全部作业</a><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments">GitHub源码</a></nav><span class="author">洪耀东</span></div></header><main id="content"><div class="breadcrumb"><a href="../index.html">全部作业</a> / 作业7</div><article class="post"><h1>作业7：静态网页爬虫与面向对象重构</h1><p class="meta">洪耀东　2026-12-11　Python 课程作业</p><div class="source-links"><a href="https://github.com/hydarealman/python-blog-space/tree/main/assignments/07-crawler">本作业GitHub源码</a><a href="../downloads/assignment-07.zip" download>下载本作业项目</a></div>
-<p>本次作业使用Requests和Beautiful Soup完成静态网页抓取，提取书名、作者和链接，处理分页、缺失字段、重复记录与循环链接，最终导出CSV和JSON。项目同时保留单页函数版和面向对象版本，便于比较重构前后的职责划分。</p>
-<h2 id="_1">一、实验输入与目标</h2>
-<p>输入是本地三页图书练习站。第一页有三条书目，其中一条缺失作者；第二页有重复书目、一条有效书目和一条没有标题链接的错误记录；第三页有两条有效书目，下一页链接回到第一页。</p>
-<p>这种输入同时检验正常提取、相对链接解析、缺失信息、重复数据和循环终止，不能只在一张没有错误的页面上验证程序。</p>
-<h2 id="html">二、先检查HTML，再编写解析器</h2>
-<p>每条书目位于 <code>article.book</code>，标题链接位于 <code>h2 a</code>，作者位于 <code>.author</code>。解析时逐个进入书目卡片，在同一个卡片里查找字段。</p>
+<p>先搭建三页图书列表，再用Requests请求网页、Beautiful Soup提取书名、作者和链接。页面中放入缺作者、重复链接和循环翻页，方便逐项检查爬虫的处理结果。</p>
+<h2 id="_1">页面结构和字段提取</h2>
+<p>每本书位于 <code>article.book</code>，标题链接是 <code>h2 a</code>，作者是 <code>.author</code>。程序逐张卡片读取字段：</p>
 <pre><code class="language-python">for card in soup.select('article.book'):
     title = card.select_one('h2 a')
     author = card.select_one('.author')
 </code></pre>
-<p>不能先抓取全页标题和全页作者再按位置配对。第三本书没有作者时，两组列表长度不同，会使后续作者整体错位。正确处理是为当前卡片写入“未知作者”，再继续下一张卡片。</p>
-<h2 id="_2">三、请求与链接处理</h2>
-<p>Requests使用明确的User-Agent和10秒超时。连接错误或超时最多额外重试三次，相邻请求开始时间至少间隔两秒。程序不跟随重定向，HTTP错误保留异常，避免悄悄进入其他页面。</p>
-<p>链接使用 <code>urljoin(current_page, href)</code> 解析，结合的是当前页面地址。第二页位于子目录，如果始终与站点首页拼接，相对链接就可能指向错误位置。去重前用 <code>urldefrag</code> 删除片段标识。</p>
-<h2 id="_3">四、分页与停止条件</h2>
-<p>开始抓取前读取robots.txt。主循环记录已访问页面和已保留书目链接。遇到以下情况时结束：没有下一页、页面已访问、下一页跨来源、robots规则禁止，或达到最大页数。</p>
-<p>第三页回到第一页时，程序发现该URL已在visited集合中，因此正常结束，不会无限循环。</p>
-<h2 id="_4">五、面向对象重构</h2>
-<p><code>crawl_simple()</code> 是单页函数版，接收URL后请求并解析一页。<code>BookCrawler</code> 保存Session、超时、间隔、重试上限和访问状态；<code>fetch()</code>负责请求，<code>parse_page()</code>负责解析，<code>crawl()</code>负责分页和终止；运行入口负责启动练习服务器及保存结果。</p>
-<p>这种划分使解析器可以用保存的HTML单独测试，请求故障可以单独模拟，主循环也不会混入大量字段提取代码。</p>
-<h2 id="_5">六、项目实际运行截图</h2>
-<p><img alt="点击运行后 Python 实际完成三页抓取并显示结果" height="720" loading="lazy" src="../assets/runs/07-crawler-run.jpg" width="1280"/></p>
-<p>本次实际访问robots.txt及三张列表页，共4次HTTP请求。三页都返回200，最终保留6条有效书目。运行耗时包含请求之间的真实等待。</p>
-<p><img alt="实际HTTP响应、抓取表格与循环终止日志" height="720" loading="lazy" src="../assets/runs/07-crawler-http-log.jpg" width="1280"/></p>
-<p>缺失作者的“数据观察”保留为“未知作者”；第二页中它的重复链接被跳过；没有标题链接的记录被跳过；回到第一页的分页链接触发循环终止。</p>
-<h2 id="_6">七、结果保存与核对</h2>
-<p>输出 <code>books.csv</code> 使用UTF-8 BOM，方便在Excel中查看中文；<code>books.json</code> 保留结构化结果；<code>crawler.json</code> 同时保存事件和实际HTTP响应记录。</p>
-<p>保存书目时把本地服务器的随机端口前缀转换为相对链接，保证重复执行后书目结果稳定。HTTP日志仍保留本次实际请求的地址和耗时。</p>
-<p>核对时逐条比较网页卡片、界面表格和CSV中的书名、作者、链接，特别检查缺失作者那一行。只检查文件存在，无法证明字段匹配正确。</p>
-<h2 id="_7">八、运行方法与实验总结</h2>
+<p>第三本书没有作者，就填“未知作者”。如果先提取全页标题和全页作者再配对，缺失项会使后面的作者错位。没有标题链接的卡片则跳过，并写入日志。</p>
+<p>相对链接通过 <code>urljoin(current_page, href)</code> 解析。第二页在子目录中，必须结合当前页面地址，不能一直与首页拼接。链接去掉片段后再比较是否重复。</p>
+<h2 id="_2">请求和翻页</h2>
+<p>请求设置User-Agent、10秒超时，连接失败或超时最多额外重试3次，相邻请求开始时间至少间隔2秒。HTTP错误会报告，程序不跟随重定向。</p>
+<p>先读取robots.txt，再进入分页循环。循环保存已访问的页面和已保留的书目链接。没有下一页、再次遇到同一页、跨来源、robots禁止或达到页数上限时停止。第三页指回第一页，正好用于检查循环终止。</p>
+<p><img alt="书目采集结果" height="720" loading="lazy" src="../assets/runs/crawler-results.jpg" width="1280"/></p>
+<p>这次共请求4次：robots.txt和三张列表页，状态均为200。最后保留6条书目，其中“数据观察”的作者为“未知作者”。</p>
+<p><img alt="请求记录与处理日志" height="720" loading="lazy" src="../assets/runs/crawler-requests.jpg" width="1280"/></p>
+<p>第二页的重复“数据观察”被跳过，没有链接的卡片也被跳过。第三页返回第一页时，程序结束并保存文件。</p>
+<h2 id="_3">从函数改成类</h2>
+<p><code>crawl_simple()</code> 保留单页函数版。类版本 <code>BookCrawler</code> 保存Session、超时、间隔和访问状态；<code>fetch()</code>请求页面，<code>parse_page()</code>提取字段，<code>crawl()</code>处理分页和停止条件。</p>
+<p>解析函数可以直接输入HTML检查，超时和跨来源链接也能单独测试。运行入口负责启动本地练习站，抓取完成后关闭服务器。</p>
+<h2 id="_4">保存结果</h2>
+<p><code>books.csv</code> 使用UTF-8 BOM，便于Excel查看中文；<code>books.json</code> 保存结构化书目；<code>crawler.json</code> 保存请求地址、耗时及处理日志。</p>
+<p>书目导出时去掉本地随机端口，保存相对链接，方便比较两次结果。HTTP日志保留本次请求地址。核对时比较网页卡片、表格和CSV的同一行，尤其检查缺作者那条记录。</p>
 <pre><code class="language-powershell">python assignments/07-crawler/main.py
 python -m streamlit run assignments/07-crawler/main.py -- --ui
-</code></pre>
-<p>命令会启动本地HTTP服务器，完成抓取后自动关闭。程序还测试了robots禁止路径、跨来源下一页、超时重试次数与循环页面。</p>
-<p>这个实验的重点是形成一个能正常终止、能解释异常、能保存结果的爬虫流程。先确认页面结构，再实现单页提取，之后增加分页、去重和异常处理，最后重构为类，能够让每一步都有明确的验证依据。</p><h2>本次运行记录与结果文件</h2><p>Python 3.13.0，执行完成于 2026-12-11 16:26:04，耗时 6.81 秒。</p><p class="filelinks"><a href="../downloads/books.csv">books.csv</a><a href="../downloads/books.json">books.json</a><a href="../downloads/crawler.json">crawler.json</a></p><h2 id="source-code">完整源码</h2><h3>crawler.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/crawler.py">在GitHub查看 crawler.py</a></p><pre><code>&quot;&quot;&quot;仅抓取自建本地练习站；请求、解析、翻页与导出分开。&quot;&quot;&quot;
+</code></pre><h2>结果文件</h2><p class="filelinks"><a href="../downloads/books.csv">books.csv</a><a href="../downloads/books.json">books.json</a><a href="../downloads/crawler.json">crawler.json</a></p><h2 id="source-code">完整源码</h2><h3>crawler.py</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/labs/crawler.py">在GitHub查看 crawler.py</a></p><pre><code>&quot;&quot;&quot;仅抓取自建本地练习站；请求、解析、翻页与导出分开。&quot;&quot;&quot;
 import functools
 import json
 import threading
@@ -125,8 +115,10 @@ def run():
         save_json(&#x27;crawler&#x27;,result);return result
     finally:server.shutdown();server.server_close();thread.join()
 </code></pre><h3>Python 运行界面：crawler_view()</h3><p><a href="https://github.com/hydarealman/python-blog-space/blob/main/assignments/ui.py">查看完整界面代码及依赖导入</a></p><pre><code>def crawler_view():
+    if st.button(&#x27;重新抓取&#x27;):
+        execute(7)
     r=read(&#x27;crawler&#x27;);a,b,c,d=st.columns(4);a.metric(&#x27;抓取页面&#x27;,3);b.metric(&#x27;有效书目&#x27;,len(r[&#x27;books&#x27;]));c.metric(&#x27;HTTP 请求&#x27;,len(r[&#x27;requests&#x27;]));d.metric(&#x27;最小请求间隔&#x27;,&#x27;2 秒&#x27;)
-    st.subheader(&#x27;实际抓取并导出的数据&#x27;);st.dataframe(pd.DataFrame(r[&#x27;books&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
+    st.subheader(&#x27;书目列表&#x27;);st.dataframe(pd.DataFrame(r[&#x27;books&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
     st.subheader(&#x27;HTTP 响应记录（含 robots.txt）&#x27;);st.dataframe(pd.DataFrame(r[&#x27;requests&#x27;]),hide_index=True,width=&#x27;stretch&#x27;)
-    st.subheader(&#x27;去重、缺失与循环终止日志&#x27;);st.code(&#x27;\n&#x27;.join(r[&#x27;events&#x27;]),language=&#x27;text&#x27;)
+    st.subheader(&#x27;处理日志&#x27;);st.code(&#x27;\n&#x27;.join(r[&#x27;events&#x27;]),language=&#x27;text&#x27;)
     a,b=st.columns(2);a.download_button(&#x27;下载抓取 CSV&#x27;,(OUT/&#x27;books.csv&#x27;).read_bytes(),file_name=&#x27;books.csv&#x27;);b.download_button(&#x27;下载抓取 JSON&#x27;,(OUT/&#x27;books.json&#x27;).read_bytes(),file_name=&#x27;books.json&#x27;)</code></pre><div class="post-nav"><a href="assignment-06.html">上一篇：作业6 · 本地文档审查与摘要 Agent</a></div></article></main></body></html>

@@ -2,6 +2,8 @@
 base = "light"
 primaryColor = "#c83c36"
 font = "sans serif"
+[client]
+toolbarMode = "minimal"
 [browser]
 gatherUsageStats = false
 [server]
